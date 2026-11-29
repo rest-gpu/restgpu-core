@@ -83,12 +83,12 @@ for (const [route, $] of docs) {
     issues.push(route + " has the wrong favicon");
   if ($('meta[name="token:ticker"]').attr("content") !== "$REST")
     issues.push(route + " has the wrong ticker");
-  if ($('meta[name="token:contract"]').length || /0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134/i.test(visible.text()))
-    issues.push(route + " publishes a contract before launch");
-  if (/\$REST (?:is live|live on)|contracts are live|Launched on Elysium|Jobs (?:have been )?running since epoch 0/i.test(visible.text()))
-    issues.push(route + " contains stale token launch claims");
-  if (route === "/" && (!$('[data-rest-contract-panel]').length || !$('[data-rest-copy-ca]:disabled').length))
-    issues.push("Homepage is missing the disabled prelaunch CA panel");
+  if ($('meta[name="token:contract"]').attr('content') !== '0x724256CD933C47231DfdC302B7eE0962b774227c' || $('meta[name="token:status"]').attr('content') !== 'live')
+    issues.push(route + " has incorrect REST token metadata");
+  if (/0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134|contracts are live|Launched on Elysium|Jobs (?:have been )?running since epoch 0/i.test(visible.text()))
+    issues.push(route + " contains stale source-network claims");
+  if (route === "/" && ($('[data-rest-copy-ca]').attr('data-rest-copy-ca') !== '0x724256CD933C47231DfdC302B7eE0962b774227c' || $('[data-rest-copy-ca]').is(':disabled') || $('[data-rest-contract-panel] code').text() !== '0x724256CD933C47231DfdC302B7eE0962b774227c'))
+    issues.push("Homepage is missing the enabled official CA field");
   if ($('a[href*="github.com"],a[href*="x.com/idlexnetwork"]').length)
     issues.push(route + " has a legacy social link");
   $(

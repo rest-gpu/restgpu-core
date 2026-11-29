@@ -9,7 +9,7 @@ This repository contains the REST GPU web application: its public website, node 
 - Website: https://restgpu.xyz
 - X: https://x.com/restgpux
 - Token: $REST
-- Token status: coming soon; no contract address published. Set both `launchStatus: "live"` and the verified `contract` in `lib/token-metadata.ts` after launch to enable CA copying.
+- Token status: live; contract: `0x724256CD933C47231DfdC302B7eE0962b774227c`. The CA copy button uses `lib/token-metadata.ts`. Compute, payment and reward integrations remain separate.
 
 ## Platform experience
 

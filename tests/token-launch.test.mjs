@@ -38,3 +38,10 @@ test('launched hero keeps the official CA panel and enables copying', () => {
   assert.equal($('[data-rest-copy-ca]').attr('data-rest-copy-ca'), address);
   assert.equal($('button').is(':disabled'), false);
 });
+
+test('a live token does not reactivate inherited network or reward claims', () => {
+  const $ = load(applyPrelaunchHtml('<p>$REST is live on Elysium. Nodes can register now; jobs have been running since epoch 0.</p><p>The contracts are live on Elysium.</p>', {contract:address, launchStatus:'live'}));
+  assert.ok($.text().includes('$REST is live on Elysium.'));
+  assert.ok($.text().includes('Compute services and reward integrations are still being prepared.'));
+  assert.ok(!/jobs have been running|contracts are live/.test($.text()));
+});

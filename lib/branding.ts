@@ -157,5 +157,5 @@ export function brandHtml(html: string): string {
       $(tab).attr("aria-selected") === "true" ? "0" : "-1",
     );
   });
-  return tokenMetadata.launchStatus === "live" ? $.html() : applyPrelaunchHtml($.html(), tokenMetadata);
+  return applyPrelaunchHtml($.html(), tokenMetadata);
 }
