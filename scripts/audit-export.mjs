@@ -62,6 +62,8 @@ for (const [route, $] of docs) {
   visible.find("script,style").remove();
   if (/robinhood|chain id 4663/i.test(visible.text()))
     issues.push(route + " contains previous-chain text");
+  if (/usdg/i.test(visible.text()) || $('a[href*="paxos.com/usdg"]').length)
+    issues.push(route + " contains previous payment token metadata");
   if (/idlex/i.test(visible.text()))
     issues.push(route + " contains legacy brand text");
   $("[aria-label],[alt],[title],[placeholder],meta[content]").each((_, el) => {

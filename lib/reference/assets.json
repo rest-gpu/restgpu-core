@@ -216,14 +216,14 @@
     "source": "https://www.idlex.network/skill.md",
     "local": "/skill.md",
     "bytes": 9223,
-    "sha256": "83c41516a6f8e990841a74848fd5f92363005077016a1c23a27d07dab98753b4",
+    "sha256": "be371eb08b492359a931b7da41280056785972512fcf9e76e7bdd820b1ba3b84",
     "type": "rest-branded-reference-text"
   },
   {
     "source": "https://www.idlex.network/changelog/feed.xml",
     "local": "/changelog/feed.xml",
     "bytes": 24532,
-    "sha256": "a39677703277ff96a46901eda806007fa6c63c119006ed85744569dc7c4974de",
+    "sha256": "1700f164fa1236d6beb4b2bb8cdb17ae8e09965c3c01298bac48e753f99d4f2a",
     "type": "rest-branded-reference-text"
   },
   {

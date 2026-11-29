@@ -9,6 +9,9 @@ export function brandText(text: string): string {
     .replace(/https?:\/\/(?:www\.)?idlex\.network/gi, tokenMetadata.website)
     .replace(/\b(?:www\.)?idlex\.network/gi, "restgpu.xyz")
     .replaceAll("@idlexnetwork", tokenMetadata.xHandle)
+    .replaceAll("USDG", "USDC")
+    .replaceAll("usdg", "usdc")
+    .replaceAll("Usdg", "Usdc")
     .replace(/idlex/gi, (name) =>
       name === "idlex" ? "rest" : tokenMetadata.name,
     )
@@ -45,6 +48,10 @@ export function brandHtml(html: string): string {
   // Captured pages used the Robinhood feather even after their labels changed.
   $("svg").each((_, element) => {
     const icon = $(element);
+    if (icon.find("path").toArray().some((path) => ($(path).attr("d") || "").startsWith("M96.8933 0.3623"))) {
+      icon.replaceWith($("<span>").attr({ "data-payment-token": "usdc", class: "text-xs font-semibold" }).text("USDC"));
+      return;
+    }
     if (
       !icon
         .find("path")
@@ -71,6 +78,10 @@ export function brandHtml(html: string): string {
   $("a[href]").each((_, element) => {
     const link = $(element);
     const href = link.attr("href") || "";
+    if (/^https?:\/\/(?:www\.)?paxos\.com\/usdg(?:[/?#]|$)/i.test(href)) {
+      link.attr("href", "https://www.circle.com/usdc");
+      return;
+    }
     if (/^https?:\/\/[^/]*robinhood[^/]*(?:\/|$)/i.test(href)) {
       // These are source-network transactions, not verified Elysium receipts.
       link.replaceWith(

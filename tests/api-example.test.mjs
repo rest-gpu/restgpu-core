@@ -39,6 +39,7 @@ test("curl and response keep exclusive selection and the same numbered code layo
       rows.map((row) => row.lastElementChild.textContent).join("\n"),
     );
     assert.equal(json.status, 402);
+    assert.equal(json.accepts[0].asset, "USDC");
     assert.equal(json.accepts[0].network, "Elysium");
     activateApiExampleTab(curl);
     assert.equal(panel.innerHTML, original);

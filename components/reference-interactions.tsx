@@ -28,7 +28,7 @@ const navGroups: Record<string, [string, string, string][]> = {
     ["Explorer", "Every job, its nodes, receipts and payouts", "/explorer"],
   ],
   Build: [
-    ["Builder API", "API keys and top-ups in USDG or $REST", "/build"],
+    ["Builder API", "API keys and top-ups in USDC or $REST", "/build"],
     ["Playground", "Run a job from your browser, no code", "/playground"],
     ["Agents", "Agents that buy and run compute", "/agents"],
     ["Open market", "Live asks · cheapest or fastest", "/market"],

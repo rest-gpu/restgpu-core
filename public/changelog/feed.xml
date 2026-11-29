@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#3d-models-beta</guid>
       <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
       <category>Feature</category>
-      <description>A fifth job type: drop in a picture of an object and get a textured 3D model back as a GLB, for 0.01 USDG. TripoSG (VAST-AI) makes the shape on a community GPU and the node paints it with the picture's own colours. Turn it in the Playground, open it in Blender or a game engine. Like every job it gets a receipt, and a second node re-runs checked jobs: the two models must have the same shape on a 32³ grid. The picture stays private. Node owners with an NVIDIA card of 6 GB or more add it on client 0.7 with node src/agent.ts model add triposg. https://restgpu.xyz/playground</description>
+      <description>A fifth job type: drop in a picture of an object and get a textured 3D model back as a GLB, for 0.01 USDC. TripoSG (VAST-AI) makes the shape on a community GPU and the node paints it with the picture's own colours. Turn it in the Playground, open it in Blender or a game engine. Like every job it gets a receipt, and a second node re-runs checked jobs: the two models must have the same shape on a 32³ grid. The picture stays private. Node owners with an NVIDIA card of 6 GB or more add it on client 0.7 with node src/agent.ts model add triposg. https://restgpu.xyz/playground</description>
     </item>
     <item>
       <title>Open market v2: prices that follow demand</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#open-market-v2</guid>
       <pubDate>Sat, 28 Nov 2026 11:59:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Node owners can turn on auto-pricing on My Node: every minute the scheduler moves their asks with demand, from the base asks they set, 15% under them while no job waits and 15% more for each waiting job per node, always within 0.5× to 2× the listed price. A job keeps the price it was matched at. The Open market page now shows the market in numbers: verified jobs per day split into paid, free trial and team jobs, USDG paid, wait and run times per model, the fill rate and the best ask per model over 7 days. https://restgpu.xyz/market</description>
+      <description>Node owners can turn on auto-pricing on My Node: every minute the scheduler moves their asks with demand, from the base asks they set, 15% under them while no job waits and 15% more for each waiting job per node, always within 0.5× to 2× the listed price. A job keeps the price it was matched at. The Open market page now shows the market in numbers: verified jobs per day split into paid, free trial and team jobs, USDC paid, wait and run times per model, the fill rate and the best ask per model over 7 days. https://restgpu.xyz/market</description>
     </item>
     <item>
       <title>Rewards by job type</title>
@@ -77,7 +77,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#voice-beta</guid>
       <pubDate>Fri, 27 Nov 2026 11:52:00 GMT</pubDate>
       <category>Feature</category>
-      <description>A fourth job type: text to speech with Kokoro-82M, 8 English voices, up to 600 characters a job at 0.002 USDG per 1,000 characters. From the API, the OpenAI-compatible /v1/audio/speech, x402, the Playground and the MCP toolkit. Checked like every job: a second node re-runs it and the two recordings must match within 2 dB on a coarse spectrogram. Node owners add it with node src/agent.ts model add kokoro-82m on client 0.5. https://restgpu.xyz/playground</description>
+      <description>A fourth job type: text to speech with Kokoro-82M, 8 English voices, up to 600 characters a job at 0.002 USDC per 1,000 characters. From the API, the OpenAI-compatible /v1/audio/speech, x402, the Playground and the MCP toolkit. Checked like every job: a second node re-runs it and the two recordings must match within 2 dB on a coarse spectrogram. Node owners add it with node src/agent.ts model add kokoro-82m on client 0.5. https://restgpu.xyz/playground</description>
     </item>
     <item>
       <title>Node client 0.4: doctor, status and a dashboard</title>
@@ -189,7 +189,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#builder-api</guid>
       <pubDate>Sat, 21 Nov 2026 11:38:00 GMT</pubDate>
       <category>Launch</category>
-      <description>Self-serve API keys and USDG top-ups for the Compute Pass on the Build page. Send image, text and embedding jobs with a key instead of a signature. https://restgpu.xyz/build</description>
+      <description>Self-serve API keys and USDC top-ups for the Compute Pass on the Build page. Send image, text and embedding jobs with a key instead of a signature. https://restgpu.xyz/build</description>
     </item>
     <item>
       <title>Holder payout checks</title>
@@ -301,7 +301,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#x402</guid>
       <pubDate>Wed, 18 Nov 2026 11:24:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Agents pay for a single job in USDG over x402, with no account and no top-up. https://restgpu.xyz/agents</description>
+      <description>Agents pay for a single job in USDC over x402, with no account and no top-up. https://restgpu.xyz/agents</description>
     </item>
     <item>
       <title>Hourly node rewards</title>
@@ -317,7 +317,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#house-jobs</guid>
       <pubDate>Tue, 17 Nov 2026 11:22:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>While demand grows, the team sends jobs to keep nodes busy. They carry no USDG payment by default and go through the same checks and rewards as any job.</description>
+      <description>While demand grows, the team sends jobs to keep nodes busy. They carry no USDC payment by default and go through the same checks and rewards as any job.</description>
     </item>
     <item>
       <title>Contracts source-verified</title>

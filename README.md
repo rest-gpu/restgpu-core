@@ -63,7 +63,7 @@ Browser-local interactions are implemented, including navigation, planners, setu
 
 Network statistics, example jobs, prices, and some product content currently use stored demonstration data. They are not evidence of live REST compute execution or deployed Elysium contracts. Job submission, scheduling, claims, rewards, payment settlement, API-key management, and rentals still require their production integrations.
 
-Some stored documentation and examples retain proposed economics, USDG/NVDA references, and launch history that require product review. The job animation uses illustrative USD prices and does not select a settlement token.
+USDC is the intended payment token; its settlement integration remains pending. Proposed economics, NVDA references, and launch history in stored documentation still require product review. The job animation uses illustrative USD prices and does not select a settlement token.
 
 ## Media and downloads
 

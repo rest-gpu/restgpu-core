@@ -38,7 +38,7 @@ const intros: Record<string, { title: string; text: string; hint: string }> = {
   },
   Build: {
     title: "Compute for apps and agents",
-    text: "One API for image and inference jobs, paid per job in USDG.",
+    text: "One API for image and inference jobs, paid per job in USDC.",
     hint: "for builders",
   },
   $REST: {

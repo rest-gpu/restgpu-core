@@ -1,6 +1,6 @@
 ---
 name: rest
-description: Run GPU inference on the REST network (restgpu.xyz), community home GPUs paid per verified job in USDG. Use when the user wants chat or text generation with Qwen2.5, text embeddings for search or RAG, image generation with Stable Diffusion, or text to speech, through REST, or mentions REST, restgpu.xyz, an idx_ API key, a Compute Pass, x402 GPU jobs or the REST MCP server. Covers the OpenAI-compatible API, the native jobs API with webhooks, x402 pay-per-job for agents, live prices and limits, and a zero-dependency CLI for quoting and running jobs.
+description: Run GPU inference on the REST network (restgpu.xyz), community home GPUs paid per verified job in USDC. Use when the user wants chat or text generation with Qwen2.5, text embeddings for search or RAG, image generation with Stable Diffusion, or text to speech, through REST, or mentions REST, restgpu.xyz, an idx_ API key, a Compute Pass, x402 GPU jobs or the REST MCP server. Covers the OpenAI-compatible API, the native jobs API with webhooks, x402 pay-per-job for agents, live prices and limits, and a zero-dependency CLI for quoting and running jobs.
 ---
 
 # REST
@@ -9,7 +9,7 @@ description: Run GPU inference on the REST network (restgpu.xyz), community home
 
 REST runs AI jobs on idle home GPUs. A second node re-runs a share of the jobs to check them, and a job is charged
 only once it is verified; a job that fails or that no two nodes agree on is refunded. Payments go to the REST Holder
-Vault in USDG on Elysium.
+Vault in USDC on Elysium.
 
 Base URL: `https://restgpu.xyz` (always `www`; the bare domain answers with a redirect).
 
@@ -19,7 +19,7 @@ Base URL: `https://restgpu.xyz` (always `www`; the bare domain answers with a re
 |---|---|---|
 | An app or script that already uses an OpenAI SDK, or any app | OpenAI-compatible API, base URL `https://restgpu.xyz/api/v1` | API key `idx_…` |
 | A backend that wants a price cap per job, webhooks or long jobs | Native jobs API, `POST /api/network/jobs` | API key `idx_…` |
-| An autonomous agent with its own wallet and no account | x402 per job, or the REST MCP server | the agent's wallet signs a USDG payment |
+| An autonomous agent with its own wallet and no account | x402 per job, or the REST MCP server | the agent's wallet signs a USDC payment |
 
 The user creates an API key on https://restgpu.xyz/build after topping up a Compute Pass. You cannot create one
 for them: it takes their wallet's signature.
@@ -28,12 +28,12 @@ for them: it takes their wallet's signature.
 
 | Kind | Model | Limits | Listed price |
 |---|---|---|---|
-| text | `qwen2.5-3b`, `qwen2.5-7b`, `qwen2.5-14b` | prompt up to 8,000 chars, system 2,000, max tokens 16 to 1,024 | 0.002 / 0.004 / 0.008 USDG per 1,000 tokens |
-| embed | `nomic-embed-v1.5` | 1 to 32 texts of up to 2,000 chars, 32,000 in all; 768 dims | 0.0002 USDG per 1,000 tokens |
-| image | `sd15` | 256 to 768 a side, steps of 64; 4 to 30 steps | 0.004 USDG for 512 × 512, 20 steps |
-| image | `sdxl` | 768 to 1024 a side, steps of 64; 8 to 40 steps | 0.012 USDG for 1024 × 1024, 25 steps |
-| voice (beta) | `kokoro-82m` | up to 600 chars of English; 8 voices; speed 0.8 to 1.5 | 0.002 USDG per 1,000 characters |
-| 3D (beta) | `triposg` | one PNG or JPEG of one object, up to 500 kB; returns a textured GLB | 0.01 USDG per model |
+| text | `qwen2.5-3b`, `qwen2.5-7b`, `qwen2.5-14b` | prompt up to 8,000 chars, system 2,000, max tokens 16 to 1,024 | 0.002 / 0.004 / 0.008 USDC per 1,000 tokens |
+| embed | `nomic-embed-v1.5` | 1 to 32 texts of up to 2,000 chars, 32,000 in all; 768 dims | 0.0002 USDC per 1,000 tokens |
+| image | `sd15` | 256 to 768 a side, steps of 64; 4 to 30 steps | 0.004 USDC for 512 × 512, 20 steps |
+| image | `sdxl` | 768 to 1024 a side, steps of 64; 8 to 40 steps | 0.012 USDC for 1024 × 1024, 25 steps |
+| voice (beta) | `kokoro-82m` | up to 600 chars of English; 8 voices; speed 0.8 to 1.5 | 0.002 USDC per 1,000 characters |
+| 3D (beta) | `triposg` | one PNG or JPEG of one object, up to 500 kB; returns a textured GLB | 0.01 USDC per model |
 
 Prices move: nodes ask 0.5× to 2× the listed price on the open market. Read the live list before you quote a number to
 the user:
@@ -74,8 +74,8 @@ Endpoints: `POST /v1/chat/completions`, `/v1/embeddings`, `/v1/images/generation
 - Text to speech returns a 24 kHz WAV. OpenAI voice names map to Kokoro voices (alloy, echo, fable, onyx, nova,
   shimmer), or pass a Kokoro voice (`af_heart`, `af_bella`, `af_nicole`, `am_michael`, `am_fenrir`, `bf_emma`,
   `bm_george`, `bm_fable`). Split text longer than 600 characters into several requests.
-- Each response carries the job: `rest` in the JSON (`job_id`, `status`, `price_usdg`), or `x-rest-job` and
-  `x-rest-price-usdg` headers for audio. `status: "verifying"` means the answer arrived while a check runs; it is
+- Each response carries the job: `rest` in the JSON (`job_id`, `status`, `price_usdc`), or `x-rest-job` and
+  `x-rest-price-usdc` headers for audio. `status: "verifying"` means the answer arrived while a check runs; it is
   still charged only once verified.
 
 Errors use OpenAI's shape. Handle them:
@@ -92,7 +92,7 @@ Errors use OpenAI's shape. Handle them:
 
 `POST /api/network/jobs` with `Authorization: Bearer idx_…` and `{spec, prefer, maxPrice}`, then
 `GET /api/network/jobs/{id}` until the status is `verified` (output in `output_url` or `output_text`) or `failed`,
-`disputed` or `refunded`. `maxPrice` is in micro-USDG (4000 = 0.004 USDG) and refuses any offer above it. `prefer` is
+`disputed` or `refunded`. `maxPrice` is in micro-USDC (4000 = 0.004 USDC) and refuses any offer above it. `prefer` is
 `cheapest` or `fastest`. Specs, webhook signatures and x402 are in [reference/api.md](reference/api.md).
 
 ## Bring your own model (beta)
@@ -108,7 +108,7 @@ model and its nodes online. Registering is free, but ask the user before registe
 ## Agents that pay for themselves
 
 An agent with its own wallet pays per job over x402 and needs no key: `POST /api/network/x402/jobs` answers 402 with
-the exact price, the agent signs a USDG transfer authorization for it and sends it again in `X-PAYMENT`. The REST MCP
+the exact price, the agent signs a USDC transfer authorization for it and sends it again in `X-PAYMENT`. The REST MCP
 server does this with hard spend caps; prefer it over hand-written signing. Setup:
 https://restgpu.xyz/agents#toolkit
 
@@ -120,15 +120,15 @@ https://restgpu.xyz/agents#toolkit
 node scripts/rest.mjs models                                   # free
 node scripts/rest.mjs quote voice "Hello there"                # free: price and nodes online
 node scripts/rest.mjs job 0x…                                  # free: status and output of a job
-node scripts/rest.mjs run text "Write a haiku about GPUs" --max-usdg 0.005
+node scripts/rest.mjs run text "Write a haiku about GPUs" --max-usdc 0.005
 node scripts/rest.mjs run image "a lighthouse at dusk" --model sd15 --out lighthouse.png
 node scripts/rest.mjs run voice "Welcome back." --voice bf_emma --out welcome.wav
 node scripts/rest.mjs run embed "first text" "second text" --out vectors.json
-node scripts/rest.mjs run mesh chair.png --out chair.glb --max-usdg 0.02
+node scripts/rest.mjs run mesh chair.png --out chair.glb --max-usdc 0.02
 ```
 
 `run` spends from the user's Compute Pass: it reads `REST_API_KEY` from the environment, quotes first, and refuses a
-job above `--max-usdg` (default 0.01 USDG). Use it to check that a model is up and what it returns before you write
+job above `--max-usdc` (default 0.01 USDC). Use it to check that a model is up and what it returns before you write
 code around it.
 
 ## Rules
