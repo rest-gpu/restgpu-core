@@ -21,15 +21,6 @@ export function brandText(text: string): string {
 /** Brand rendered content without rewriting source snapshots or resource paths. */
 export function brandHtml(html: string): string {
   const $ = load(html, {}, false);
-  const hero = $("#top h1");
-  if (hero.length) {
-    hero.html('You rest. <span class="text-gradient">Your GPU earns.</span>');
-    hero
-      .next("p")
-      .text(
-        "When you take a break, your GPU usually does too. REST puts that downtime to work, connecting your GPU to AI jobs for apps and agents. Earn $REST for every verified job.",
-      );
-  }
   $("*")
     .contents()
     .each((_, node) => {

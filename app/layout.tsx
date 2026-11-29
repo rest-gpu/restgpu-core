@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: tokenMetadata.website,
     images: [{ url: tokenMetadata.image, alt: "REST token" }],
   },
-  title: "REST — You rest. Your GPU earns.",
+  title: "REST — Your idle GPU, earning",
   description: tokenMetadata.description,
   icons: { icon: tokenMetadata.image, apple: tokenMetadata.image },
 };
