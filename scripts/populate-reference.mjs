@@ -23,9 +23,164 @@ function textAfterLabel($, root, label, value) {
     .filter((_, el) => $(el).text().trim() === label)
     .each((_, el) => $(el).next("p").text(value));
 }
+
+function restoreFixtureDetails($) {
+  const short = (value) =>
+    String(value || "").slice(0, 6) + "\u2026" + String(value || "").slice(-4);
+  const gpu = (node) =>
+    String(node.gpu || "")
+      .replace(/^NVIDIA\s+/i, "")
+      .replace(/^GeForce\s+/i, "");
+  const vram = (node) => Math.round(Number(node.vram_mb) / 1024);
+  const tiers = ["New", "Steady", "Trusted"];
+  const visibleNodes = state.nodes.filter(
+    (node) => node.gpu && node.gpu !== "test",
+  );
+  const owner = $("#owners");
+  owner.find("li").each((index, element) => {
+    const li = $(element);
+    const slots = li.children("span");
+    if (slots.length !== 2 || !slots.eq(0).hasClass("flex-1")) return;
+    const labels = ["Stable Diffusion 1.5", "Qwen2.5 3B"];
+    const label = slots.eq(0).children("span").first();
+    if (index < 2) {
+      label.text(labels[index]);
+      slots
+        .last()
+        .find("span.font-medium")
+        .first()
+        .text(
+          Number(
+            index === 0
+              ? state.totals.verified_image
+              : state.totals.verified_text,
+          ).toLocaleString(),
+        );
+    }
+  });
+  const live = $("#live");
+  if (live.length) {
+    const lists = live.find("ul");
+    lists
+      .eq(0)
+      .children("li")
+      .eq(2)
+      .children("p")
+      .first()
+      .text("Epoch " + state.epoch);
+    lists.eq(3).html(
+      visibleNodes
+        .slice(0, 4)
+        .map((node) => {
+          const tier = Number(node.tier || 0),
+            owners = node.owners?.length || 0;
+          return (
+            '<li class="flex items-start gap-3 border-b border-line-soft px-4 py-3 last:border-b-0"><span title="' +
+            (node.online ? "online" : "offline") +
+            '" class="mt-1.5 size-1.5 flex-none rounded-full ' +
+            (node.online ? "bg-lime" : "bg-gray-300") +
+            '"></span><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><p class="truncate text-sm font-medium text-ink">' +
+            escape(gpu(node)) +
+            '</p><span title="Reputation tier: ' +
+            tiers[tier] +
+            '" class="inline-flex h-4.5 flex-none items-center rounded-full px-1.5 font-mono text-[10px] leading-none tracking-[0.04em] uppercase ' +
+            (tier === 2
+              ? "bg-lime text-ink"
+              : tier === 1
+                ? "bg-sky-soft text-sky-text"
+                : "bg-gray-100 text-muted") +
+            '">' +
+            tiers[tier] +
+            '</span></div><p class="mt-1 font-mono text-2xs text-muted">' +
+            short(node.address) +
+            " \u00b7 " +
+            vram(node) +
+            " GB</p>" +
+            (owners > 1
+              ? '<p class="mt-1 text-2xs text-muted">' +
+                owners +
+                " owners \u00b7 " +
+                owners +
+                " earn each job\u2019s draw</p>"
+              : "") +
+            '</div><div class="flex-none text-right font-mono text-2xs text-muted"><p>' +
+            node.jobs_done +
+            ' jobs</p><p class="mt-1">' +
+            node.checks_done +
+            " checks</p></div></li>"
+          );
+        })
+        .join(""),
+    );
+    lists.eq(4).html(
+      state.epochs
+        .slice(0, 4)
+        .map(
+          (epoch) =>
+            '<li class="flex items-center justify-between gap-3 border-b border-line-soft px-4 py-3 last:border-b-0"><div class="min-w-0"><p class="text-sm font-medium text-ink">Epoch ' +
+            epoch.epoch +
+            '</p><p class="mt-1 font-mono text-2xs text-muted">' +
+            Number(epoch.receipts).toLocaleString() +
+            " receipts \u00b7 root " +
+            short(epoch.root) +
+            '</p></div><a class="text-xs text-muted underline decoration-transparent underline-offset-4 hover:decoration-current" href="https://robinhoodchain.blockscout.com/tx/' +
+            escape(epoch.chain.seal) +
+            '" target="_blank" rel="noreferrer" title="Original reference-network seal">Onchain</a></li>',
+        )
+        .join(""),
+    );
+  }
+  const builder = $("#builders");
+  builder
+    .find("p")
+    .filter((_, element) =>
+      $(element).text().startsWith("Scheduler \u00b7 nodes for sd15"),
+    )
+    .each((_, element) => {
+      const list = $(element).parent().next("ul");
+      list.html(
+        visibleNodes
+          .filter((node) => node.caps?.includes("image:sd15"))
+          .slice(0, 3)
+          .map(
+            (node) =>
+              '<li class="flex items-center gap-2 py-1.5 text-xs"><span class="min-w-0 flex-1 truncate text-soft">' +
+              escape(gpu(node)) +
+              " \u00b7 " +
+              vram(node) +
+              ' GB</span><span class="font-mono text-2xs text-muted">' +
+              short(node.address) +
+              '</span><span class="font-mono text-2xs text-muted">' +
+              node.jobs_done +
+              ' jobs</span><span class="font-mono text-2xs text-muted">' +
+              (node.online ? "online" : "offline") +
+              "</span></li>",
+          )
+          .join(""),
+      );
+    });
+  const latest = state.jobs[0];
+  if (latest) {
+    textAfterLabel($, builder, "Job", latest.id.slice(0, 8));
+    textAfterLabel(
+      $,
+      builder,
+      "Model",
+      modelLabels[latest.model] || latest.model,
+    );
+    textAfterLabel($, builder, "Status", latest.status);
+  }
+}
+
 for (const route of routeManifest) {
   const file = "lib/reference/pages/" + route.file + ".json";
   const data = JSON.parse(await fs.readFile(file, "utf8"));
+  if (
+    !data.sections.some((section) =>
+      ["top", "live", "owners", "builders"].includes(section.name),
+    )
+  )
+    continue;
   for (const section of data.sections) {
     const $ = load(section.html, null, false);
     const nodePanel = $("[role=tabpanel]").filter((_, el) =>
@@ -101,7 +256,10 @@ for (const route of routeManifest) {
           `${Number(state.totals.verified).toLocaleString()} <span class="text-sm font-normal text-muted">jobs</span>`,
         );
       owner.find("li").each((i, el) => {
-        const count = $(el).find("span.font-medium.text-ink");
+        const count = $(el)
+          .children("span")
+          .last()
+          .find("span.font-medium.text-ink");
         if (count.length)
           count.text(
             Number(
@@ -122,6 +280,7 @@ for (const route of routeManifest) {
         if (li.text().includes("0x2374"))
           li.find("p.text-xs").text("0x2374…3cbc · 32 GB");
       });
+    restoreFixtureDetails($);
     section.html = $.html();
   }
   await fs.writeFile(file, JSON.stringify(data, null, 2));

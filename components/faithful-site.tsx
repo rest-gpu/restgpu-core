@@ -10,6 +10,7 @@ export type CapturedPage = {
   title: string;
   description: string;
   mainClass: string;
+  layout?: "document";
   sections: CapturedSection[];
 };
 export function getReferencePage(route: string): CapturedPage {
@@ -39,6 +40,19 @@ function ReferenceSection({ section }: { section: CapturedSection }) {
 }
 export default function FaithfulSite({ route = "/" }: { route?: string }) {
   const page = getReferencePage(route);
+  if (page.layout === "document")
+    return (
+      <>
+        <div
+          style={{ display: "contents" }}
+          dangerouslySetInnerHTML={{ __html: frame.defs }}
+        />
+        {page.sections.map((section) => (
+          <ReferenceSection key={section.name} section={section} />
+        ))}
+        <ReferenceInteractions route={route} />
+      </>
+    );
   return (
     <>
       <div

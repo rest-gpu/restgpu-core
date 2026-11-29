@@ -7,6 +7,8 @@ const urls = [
   "/downloads/idlex-skill.zip",
   "/skill.md",
   "/changelog/feed.xml",
+  "/videos/idlex-node-setup.mp4",
+  "/videos/idlex-node-setup-poster.jpg",
 ];
 const records = [];
 for (const url of urls) {
@@ -36,4 +38,15 @@ for (const item of assets) {
   const bytes = await fs.readFile("public" + item.local);
   item.sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
 }
-await fs.writeFile(file, JSON.stringify([...assets, ...records], null, 2));
+await fs.writeFile(
+  file,
+  JSON.stringify(
+    [
+      ...new Map(
+        [...assets, ...records].map((item) => [item.local, item]),
+      ).values(),
+    ],
+    null,
+    2,
+  ),
+);

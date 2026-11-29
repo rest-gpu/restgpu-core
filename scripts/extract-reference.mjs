@@ -55,6 +55,26 @@ function strip($) {
   });
 }
 function annotate($) {
+  $('a[href="#toolkit"]').attr("href", "/agents#toolkit");
+  $('[role=tabpanel][id$="-panel-planner"]').each((_, el) => {
+    const panel = $(el);
+    panel
+      .find("div[aria-hidden=true]")
+      .filter((_, node) => $(node).children("span").length === 24)
+      .attr("data-schedule-bar", "");
+    panel
+      .find("p")
+      .filter((_, node) => $(node).text() === "Your day")
+      .closest(".rounded-xl.bg-surface")
+      .children("ul")
+      .attr("data-schedule-ranges", "");
+  });
+  $("#roadmap ol > li").each((i, el) => {
+    $(el)
+      .removeClass("opacity-0 translate-y-3")
+      .attr("data-reference-reveal", "")
+      .attr("style", `transition-delay:${i * 90}ms`);
+  });
   // Stable hooks leave the reference's original markup and classes intact.
   $("[role=tablist]").each((_, el) => {
     const list = $(el);
@@ -133,6 +153,19 @@ function annotate($) {
     .first()
     .empty()
     .attr("data-reference-art", "film");
+  $("#how-stage div[aria-hidden=true]")
+    .filter((_, el) => ($(el).attr("class") || "").includes("aspect-[406/272]"))
+    .attr("data-reference-art", "mini-gpu");
+  $("#how-stage > div[aria-hidden=true][style]")
+    .filter((_, el) => ($(el).attr("style") || "").includes("radial-gradient"))
+    .attr("data-reference-backdrop", "dark");
+  $("#top div[style]")
+    .filter(
+      (_, el) =>
+        ($(el).attr("class") || "").includes("-z-10") &&
+        ($(el).attr("style") || "").includes("radial-gradient"),
+    )
+    .attr("data-reference-backdrop", "light");
   $("form").attr("data-reference-form", "");
 }
 function hydrateFixture($) {
@@ -244,8 +277,25 @@ for (const item of manifest.records) {
       name: doc(el).attr("id") || `${item.file}-${index}`,
       html: doc(el).toString(),
     }));
+  const documentShell = doc("div.flex.min-h-dvh").first();
+  const layout = main.length ? "site" : "document";
+  if (!main.length) {
+    if (!documentShell.length)
+      throw new Error("No content shell found for " + item.path);
+    documentShell.children(".flex-1").first().attr("role", "main");
+    documentShell
+      .find("aside button[aria-expanded]")
+      .attr("data-reference-toc-toggle", "")
+      .attr("aria-controls", "reference-mobile-toc");
+    sections.push({
+      name: item.file + "-document",
+      html: documentShell.toString(),
+    });
+  }
+  if (!sections.length) throw new Error("Empty reference page: " + item.path);
   const data = {
     ...item,
+    layout,
     title: item.title.replaceAll("Robinhood Chain", "Elysium"),
     sections,
     mainClass: main.attr("class") || "",

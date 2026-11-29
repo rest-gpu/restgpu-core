@@ -4,10 +4,16 @@ import { createPortal } from "react-dom";
 import { ReferenceNavigation } from "./reference-navigation";
 import {
   activateConsoleTab,
+  activateHowStep,
+  updateEpochClocks,
+  toggleDocumentToc,
+  updateDocumentToc,
   updateScheduleView,
   toggleReferenceAccordion,
 } from "../lib/reference-ui.mjs";
 import { ReferenceHeroArt, ReferenceJobFilm } from "./reference-art";
+import { ReferenceMiniGpu } from "./reference-mini-gpu";
+import { ReferenceBackdrop } from "./reference-backdrop";
 import { normalizeHours, presets, toggleHour } from "../lib/planner.mjs";
 const navGroups: Record<string, [string, string, string][]> = {
   Network: [
@@ -43,6 +49,8 @@ export default function ReferenceInteractions({ route }: { route: string }) {
   const [heroHost, setHeroHost] = useState<HTMLElement | null>(null),
     [filmHost, setFilmHost] = useState<HTMLElement | null>(null),
     [navHost, setNavHost] = useState<HTMLElement | null>(null);
+  const [miniGpuHosts, setMiniGpuHosts] = useState<HTMLElement[]>([]);
+  const [backdropHosts, setBackdropHosts] = useState<HTMLElement[]>([]);
   const [menu, setMenu] = useState<string | null>(null),
     [seekFrame, setSeekFrame] = useState(0),
     [playing, setPlaying] = useState(false);
@@ -104,6 +112,8 @@ export default function ReferenceInteractions({ route }: { route: string }) {
     setFilmHost(
       document.querySelector<HTMLElement>("[data-reference-art=film]"),
     );
+    setMiniGpuHosts(all<HTMLElement>("[data-reference-art=mini-gpu]"));
+    setBackdropHosts(all<HTMLElement>("[data-reference-backdrop]"));
     const header = document.querySelector<HTMLElement>(
       "header[data-site-header]",
     );
@@ -163,6 +173,55 @@ export default function ReferenceInteractions({ route }: { route: string }) {
       window.removeEventListener("resize", scroll);
     });
 
+    const reveals = all<HTMLElement>("[data-reference-reveal]");
+    if (
+      "IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target as HTMLElement;
+            el.dataset.revealed = "true";
+            el.animate?.(
+              [
+                { opacity: 0, transform: "translateY(12px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              {
+                duration: 700,
+                delay: reveals.indexOf(el) * 90,
+                easing: "ease-out",
+              },
+            );
+            observer.unobserve(el);
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+      cleanup.push(() => observer.disconnect());
+    }
+    const documentSections = all<HTMLElement>("article section[id]");
+    if (documentSections.length && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort(
+              (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+            )[0];
+          if (visible) updateDocumentToc(document, visible.target.id);
+        },
+        { rootMargin: "-80px 0px -55% 0px", threshold: 0 },
+      );
+      documentSections.forEach((el) => observer.observe(el));
+      cleanup.push(() => observer.disconnect());
+    }
+    updateEpochClocks(document);
+    const clockTimer = setInterval(() => updateEpochClocks(document), 1000);
+    cleanup.push(() => clearInterval(clockTimer));
     const scheduleState = new Map<HTMLElement, number[]>();
     const plannerRoots = all<HTMLElement>("[data-reference-schedule]").filter(
       (el) => !el.parentElement?.closest("[data-reference-schedule]"),
@@ -194,40 +253,7 @@ export default function ReferenceInteractions({ route }: { route: string }) {
       );
       if (selected) activateConsoleTab(selected);
     });
-    function selectHow(button: HTMLButtonElement) {
-      const list = button.closest("[role=tablist]");
-      const stage = document.getElementById("how-stage");
-      if (!list || !stage) return;
-      const tabs = all<HTMLButtonElement>("[role=tab]", list);
-      const index = tabs.indexOf(button);
-      tabs.forEach((tab) => {
-        tab.setAttribute("aria-selected", String(tab === button));
-        tab.tabIndex = tab === button ? 0 : -1;
-      });
-      const layers = all<HTMLElement>(
-        ":scope > div[aria-hidden=true]",
-        stage,
-      ).filter((el) => el.querySelector(".relative"));
-      layers.forEach((layer, i) => {
-        layer.style.opacity = i === index ? "1" : "0";
-        layer.style.translate = i === index ? "0 0" : "0 16px";
-        layer.style.filter = i === index ? "none" : "blur(2px)";
-        layer.style.pointerEvents = i === index ? "auto" : "none";
-      });
-      stage.setAttribute("aria-labelledby", button.id);
-      const count = stage.querySelector<HTMLElement>(".tabular-nums");
-      if (count) count.textContent = `0${index + 1} / 04`;
-      const title = stage.querySelector<HTMLElement>(
-        ".absolute.inset-x-0.top-0 span.flex",
-      );
-      if (title?.lastChild?.nodeType === Node.TEXT_NODE)
-        title.lastChild.textContent = [
-          "idlex node start",
-          "hold $100 of $IDLEX",
-          "idlex node run",
-          "rewards credited",
-        ][index];
-    }
+    const selectHow = activateHowStep;
     const howList = document.querySelector<HTMLElement>(
       "[data-reference-tabs=how]",
     );
@@ -442,8 +468,21 @@ export default function ReferenceInteractions({ route }: { route: string }) {
       }
       const button = target.closest<HTMLButtonElement>("button");
       if (!button) {
+        const tocLink = target.closest<HTMLAnchorElement>('aside a[href^="#"]');
+        if (tocLink) {
+          updateDocumentToc(document, tocLink.hash.slice(1));
+          const toggle = document.querySelector<HTMLButtonElement>(
+            "[data-reference-toc-toggle][aria-expanded=true]",
+          );
+          if (toggle) toggleDocumentToc(toggle);
+        }
+
         if (menuRef.current && !target.closest(".reference-nav-panel"))
           setMenu(null);
+        return;
+      }
+      if (button.hasAttribute("data-reference-toc-toggle")) {
+        toggleDocumentToc(button);
         return;
       }
       const menuLabel = button.dataset.entry;
@@ -730,6 +769,18 @@ export default function ReferenceInteractions({ route }: { route: string }) {
   return (
     <>
       {heroHost && createPortal(<ReferenceHeroArt />, heroHost)}
+      {miniGpuHosts.map((host, index) =>
+        createPortal(<ReferenceMiniGpu />, host, "mini-" + index),
+      )}
+      {backdropHosts.map((host, index) =>
+        createPortal(
+          <ReferenceBackdrop
+            tone={host.dataset.referenceBackdrop === "dark" ? "dark" : "light"}
+          />,
+          host,
+          "backdrop-" + index,
+        ),
+      )}
       {filmHost &&
         createPortal(
           <ReferenceJobFilm

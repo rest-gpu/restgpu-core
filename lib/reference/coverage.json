@@ -1,0 +1,301 @@
+{
+  "source": "https://www.idlex.network",
+  "capturedAt": "2026-11-29",
+  "routes": [
+    {
+      "path": "/run-a-node",
+      "file": "run-a-node",
+      "headings": [
+        "Put your GPU to work",
+        "Set up your node in 4 steps",
+        "Check you have everything",
+        "Download and install",
+        "Link your wallet (one signature, no gas)",
+        "Start your node",
+        "More than one GPU? Run them all (optional)",
+        "Run a node",
+        "Hold $100 of $IDLEX",
+        "Node rewards",
+        "Reputation tiers"
+      ]
+    },
+    {
+      "path": "/agents",
+      "file": "agents",
+      "headings": [
+        "Agents that buy their own compute",
+        "Agents on both ends of the wire",
+        "Buyer agents pay per request",
+        "Stays inside its budget",
+        "A node agent runs your rigPlanned",
+        "Prompts your agent can send",
+        "Plug Idlex into any MCP agent",
+        "Teach your coding agent Idlex"
+      ]
+    },
+    {
+      "path": "/",
+      "file": "home",
+      "headings": [
+        "Your idle GPU, earning.",
+        "What the network is doing now",
+        "Four steps from idle to earning",
+        "Built for your rig",
+        "Earn while you sleep, study or work",
+        "$IDLEX per verified job",
+        "Count your idle hours",
+        "Your node, your rules",
+        "One job, start to finish",
+        "Submit with one request",
+        "Compute from the crowd, settled onchain",
+        "One API for every job",
+        "Charged only once verified",
+        "Agents on both ends of the wire",
+        "Buyer agents pay per request",
+        "Stays inside its budget",
+        "A node agent runs your rigPlanned",
+        "Prompts your agent can send",
+        "Cards that can join",
+        "$IDLEX at a glance",
+        "Follow one job's money",
+        "Rewards for verified compute",
+        "Paid for work, settled every epoch",
+        "Where we're headed",
+        "Launch",
+        "Jobs",
+        "Builders and agents",
+        "Open market",
+        "Fair questions",
+        "01Can I use Idlex today?",
+        "02Do I need a data-center GPU?",
+        "03What happens when I want to game?",
+        "04What do I need to run a node?",
+        "05How do you know a node did the work?",
+        "06Where do rewards come from?",
+        "07Where do the jobs come from?",
+        "08How are node rewards paid?",
+        "09What do $IDLEX holders get?",
+        "10Where do I get $IDLEX?"
+      ]
+    },
+    {
+      "path": "/idle-planner",
+      "file": "idle-planner",
+      "headings": [
+        "Your GPU's idle hours",
+        "Earn while you sleep, study or work",
+        "$IDLEX per verified job",
+        "Count your idle hours",
+        "Your node, your rules"
+      ]
+    },
+    {
+      "path": "/rewards",
+      "file": "rewards",
+      "headings": [
+        "Where the money goes",
+        "Follow one job's money",
+        "Rewards for verified compute",
+        "Paid for work, settled every epoch",
+        "$IDLEX per verified job"
+      ]
+    },
+    {
+      "path": "/how-it-works",
+      "file": "how-it-works",
+      "headings": [
+        "From idle to verified and paid",
+        "Four steps from idle to earning",
+        "Built for your rig",
+        "One job, start to finish"
+      ]
+    },
+    {
+      "path": "/claim",
+      "file": "claim",
+      "headings": [
+        "Claim your node rewards",
+        "Hour by hour"
+      ]
+    },
+    {
+      "path": "/status",
+      "file": "status",
+      "headings": [
+        "Network status"
+      ]
+    },
+    {
+      "path": "/verify",
+      "file": "verify",
+      "headings": [
+        "Don't trust us, check it yourself"
+      ]
+    },
+    {
+      "path": "/changelog",
+      "file": "changelog",
+      "headings": [
+        "What shipped, day by day",
+        "November 28, 2026",
+        "3D models from one picture (beta)",
+        "Open market v2: prices that follow demand",
+        "Rewards by job type",
+        "November 27, 2026",
+        "Free runs in the Playground",
+        "Bring your own model (beta)",
+        "Every job gets a receipt card",
+        "A daily card for your node",
+        "The Idlex skill for coding agents",
+        "Voice jobs (beta)",
+        "November 26, 2026",
+        "Node client 0.4: doctor, status and a dashboard",
+        "Node client 0.3: rigs",
+        "Network status page",
+        "Node uptime",
+        "November 25, 2026",
+        "Node alerts",
+        "Playground",
+        "November 23, 2026",
+        "Node client v0.4.0 on GitHub",
+        "Changelog and RSS feed",
+        "November 22, 2026",
+        "Extend a GPU booking",
+        "Holder minimum for NVDA, set by a signed rule",
+        "Job webhooks for the builder API",
+        "Set rent and asks from My Node",
+        "Book a GPU from the Rent page",
+        "November 21, 2026",
+        "Public builder API",
+        "Holder payout checks",
+        "Qwen2.5 7B for bigger cards",
+        "My Node pages",
+        "November 20, 2026",
+        "Embeddings, a third job type",
+        "GPU rental (beta)",
+        "Verify it yourself",
+        "November 19, 2026",
+        "Reputation tiers (beta)",
+        "Public team device weight",
+        "Agent toolkit (beta)",
+        "Claim node rewards",
+        "Open market (beta)",
+        "November 18, 2026",
+        "Node client for Linux",
+        "Node client open source",
+        "x402 pay-per-job for agents",
+        "Hourly node rewards",
+        "November 17, 2026",
+        "Team test jobs, disclosed",
+        "Contracts source-verified",
+        "Network live"
+      ]
+    },
+    {
+      "path": "/tokenomics",
+      "file": "tokenomics",
+      "headings": [
+        "$IDLEX, by the numbers",
+        "Cards that can join",
+        "$IDLEX at a glance"
+      ]
+    },
+    {
+      "path": "/whitepaper",
+      "file": "whitepaper",
+      "headings": [
+        "Idlex whitepaper",
+        "Abstract",
+        "The problem",
+        "Network design",
+        "Jobs and verification",
+        "Epochs and settlement",
+        "$IDLEX",
+        "Contracts and control",
+        "Roadmap",
+        "Risks"
+      ]
+    },
+    {
+      "path": "/roadmap",
+      "file": "roadmap",
+      "headings": [
+        "Roadmap",
+        "Launch",
+        "Jobs",
+        "Builders and agents",
+        "Open market"
+      ]
+    },
+    {
+      "path": "/playground",
+      "file": "playground",
+      "headings": [
+        "Try a GPU job, no code"
+      ]
+    },
+    {
+      "path": "/build",
+      "file": "build",
+      "headings": [
+        "Your API key, in a minute",
+        "Bulk work at 50% off",
+        "Your model, on home GPUs"
+      ]
+    },
+    {
+      "path": "/docs",
+      "file": "docs",
+      "headings": [
+        "Idlex docs",
+        "What is Idlex#",
+        "Epochs#",
+        "Run a node#",
+        "Hold $100 of $IDLEX#",
+        "Node rewards#",
+        "Reputation tiers#",
+        "Holder Vault#",
+        "Compute Pass#",
+        "Builder API#",
+        "Batch jobs#",
+        "Proof ledger#",
+        "Contracts#",
+        "Parameters#"
+      ]
+    },
+    {
+      "path": "/node",
+      "file": "node",
+      "headings": [
+        "Your node, on one page"
+      ]
+    },
+    {
+      "path": "/market",
+      "file": "market",
+      "headings": [
+        "Nodes set the price, builders pick the offer",
+        "Nodes set an ask",
+        "Builders pick the offer",
+        "Same money flow"
+      ]
+    },
+    {
+      "path": "/explorer",
+      "file": "explorer",
+      "headings": [
+        "Every job, on the record"
+      ]
+    },
+    {
+      "path": "/rent",
+      "file": "rent",
+      "headings": [
+        "Book a GPU, by the hour",
+        "Book a GPU",
+        "Pay for what runs",
+        "Rent out yours"
+      ]
+    }
+  ]
+}

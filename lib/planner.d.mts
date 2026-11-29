@@ -6,3 +6,6 @@ export function summarizeHours(hours: number[]): {
   weekly: number;
   available: number;
 };
+export function scheduleSegments(
+  value: number[],
+): { start: number; end: number; idle: boolean }[];
