@@ -14,6 +14,10 @@ export function brandText(text: string): string {
     )
     .replace(/Robinhood Chain/g, "Elysium")
     .replace(
+      "Illustrative numbers. Pick a chapter to jump to it.",
+      "Illustrative flow. Prices shown in USD; payment token and settlement integration pending.",
+    )
+    .replace(
       /Elysium \(chain id 4663\)/gi,
       "Elysium (deployment chain ID configured by the operator)",
     );

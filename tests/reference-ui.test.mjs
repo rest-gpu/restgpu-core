@@ -241,7 +241,7 @@ test("planner keeps day ranges and colored timeline synchronized, including empt
     { start: 23, end: 24, idle: true },
   ]);
 });
-test("original video and restored illustration mounts are present", () => {
+test("REST setup video and restored illustration mounts are present", () => {
   const setup = JSON.parse(
     fs.readFileSync("lib/reference/pages/run-a-node.json", "utf8"),
   );
@@ -249,7 +249,9 @@ test("original video and restored illustration mounts are present", () => {
   doc.body.innerHTML = setup.sections.map((s) => s.html).join("");
   const video = doc.querySelector("video");
   assert.ok(fs.existsSync("public" + video.getAttribute("src")));
-  assert.ok(fs.existsSync("public" + video.getAttribute("poster")));
+  assert.equal(video.getAttribute("src"), "/videos/restr-install-video.mp4");
+  assert.equal(video.getAttribute("poster"), null);
+  assert.equal(video.getAttribute("preload"), "metadata");
   const homeDoc = document();
   assert.equal(
     homeDoc.querySelectorAll("[data-reference-art=mini-gpu]").length,

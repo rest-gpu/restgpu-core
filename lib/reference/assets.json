@@ -227,13 +227,6 @@
     "type": "rest-branded-reference-text"
   },
   {
-    "source": "https://www.idlex.network/videos/idlex-node-setup.mp4",
-    "local": "/videos/idlex-node-setup.mp4",
-    "bytes": 4494498,
-    "sha256": "eb5bfd4c947ff21af01ff123118b355c2ee557a1ce509bc7bef8069e78cfce26",
-    "description": "Original node setup video"
-  },
-  {
     "source": "https://www.idlex.network/videos/idlex-node-setup-poster.jpg",
     "local": "/videos/idlex-node-setup-poster.jpg",
     "bytes": 58100,
@@ -254,5 +247,13 @@
     "sha256": "fde37b4c549bd9d47de5efe68681fac3133989390f3f09a11b00f56b939e1a8f",
     "type": "official-elysium-logomark",
     "description": "Logomark extracted from the official Elysium lockup with original path geometry and color preserved."
+  },
+  {
+    "source": "user-provided:restr-install-video.mp4",
+    "local": "/videos/restr-install-video.mp4",
+    "bytes": 5581770,
+    "sha256": "f2dde6f509b0045b360e66cf1e18c78f0f0de36cd0bf30c0ebb88f3ed5fa4af4",
+    "type": "user-provided-video",
+    "description": "REST node setup walkthrough; approximately 55 seconds."
   }
 ]

@@ -543,7 +543,9 @@ export default function ReferenceInteractions({ route }: { route: string }) {
         return;
       }
       if (button.dataset.filmChapter) {
-        setSeekFrame(chapterFrames[Number(button.dataset.filmChapter) - 1]);
+        setSeekFrame(
+          chapterFrames[Number(button.dataset.filmChapter) - 1] + 12,
+        );
         setPlaying(true);
         return;
       }

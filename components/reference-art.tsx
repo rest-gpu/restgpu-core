@@ -110,7 +110,7 @@ export function ReferenceJobFilm({
   }, [playing, ready]);
   useEffect(() => {
     if (ready && api.current && typeof frame === "number") {
-      const bounded = Math.max(0, Math.min(419, Math.round(frame)));
+      const bounded = Math.max(0, Math.min(419, Math.round(frame || 18)));
       if (Math.abs(api.current.getCurrentFrame() - bounded) > 1)
         api.current.seekTo(bounded);
     }
@@ -128,7 +128,7 @@ export function ReferenceJobFilm({
   return Film ? (
     <Film
       apiRef={api}
-      initialFrame={frame || 0}
+      initialFrame={frame || 18}
       label="Animated film of one REST job: submit, match, run, verify, and settle."
       onReady={handleReady}
     />

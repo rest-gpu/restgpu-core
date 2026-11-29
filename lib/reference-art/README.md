@@ -19,3 +19,7 @@ The React interface lives in `components/reference-art.tsx`. The film has 420 fr
 The compact walkthrough GPU in `mini-gpu.mjs` and the animated light/dark backgrounds in `backdrop.mjs` were also recovered from the original `05giu2t959pao.js` illustration factories. The two original setup-video assets are recorded with SHA-256 hashes in `restored-media-assets.json` and the central asset ledger.
 
 REST theme adaptation: illustration signal colors, fallback gradients, and green-tinted neutral surfaces use the shared Elysium light-blue palette in `lib/elysium-palette.mjs`. Geometry, animation timing, interactions, and third-party vendor colors are preserved.
+
+Film refresh: the vector mark uses the REST three-capsule-and-dot arrangement. Scenes use disjoint time ranges with six-frame fade-through transitions; the paused opening and chapter jumps land inside a readable scene. Payment labels show USD reference prices, without selecting a settlement token.
+
+The node setup page now uses the user-supplied `/videos/restr-install-video.mp4` (55.018 seconds). The original video was removed by the user. Its old poster is no longer attached to the player; metadata preloading enables a preview from the replacement footage.
