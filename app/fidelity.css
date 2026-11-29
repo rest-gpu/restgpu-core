@@ -122,4 +122,18 @@
 }
 
 /* Keep the project URL readable in compact document footers. */
-[data-rest-website] { white-space: nowrap; flex-shrink: 0; }
+[data-rest-website] {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-rest-footer-actions] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+[data-rest-footer-actions] > a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

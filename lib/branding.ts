@@ -101,12 +101,16 @@ export function brandHtml(html: string): string {
   $('footer a[href="' + tokenMetadata.x + '"]').each((_, element) => {
     const link = $(element);
     const item = link.closest("li");
+    const isIconButton = link.find("svg").length > 0;
+    if (isIconButton) link.parent().attr("data-rest-footer-actions", "");
     const websiteLink = $("<a>")
       .attr({
         href: tokenMetadata.website,
         target: "_blank",
         rel: "noreferrer",
-        class: link.attr("class") || "",
+        class: isIconButton
+          ? "text-sm font-medium text-ink transition-colors hover:text-muted"
+          : link.attr("class") || "",
         "data-rest-website": "",
       })
       .text("restgpu.xyz");
