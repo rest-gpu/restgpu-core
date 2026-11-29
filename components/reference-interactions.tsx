@@ -1,6 +1,7 @@
 ﻿"use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { setNodeOperatingSystem } from "../lib/node-setup.mjs";
 import { ReferenceNavigation } from "./reference-navigation";
 import {
   activateConsoleTab,
@@ -614,20 +615,7 @@ export default function ReferenceInteractions({ route }: { route: string }) {
         return;
       }
       if ((text === "Windows" || text === "Linux") && route === "/run-a-node") {
-        all<HTMLButtonElement>("button", button.parentElement!).forEach((b) => {
-          b.classList.toggle("reference-mode-active", b === button);
-          b.setAttribute("aria-pressed", String(b === button));
-        });
-        const block = button.parentElement?.parentElement;
-        const code = block?.querySelector("pre");
-        if (code) {
-          if (!code.dataset.windows)
-            code.dataset.windows = code.textContent || "";
-          code.textContent =
-            text === "Linux"
-              ? "# REST node installer URL is not configured."
-              : code.dataset.windows;
-        }
+        setNodeOperatingSystem(button);
         return;
       }
       if (text === "Use an example") {
