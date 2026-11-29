@@ -122,5 +122,10 @@ export function brandHtml(html: string): string {
     if (item.length) item.before($("<li>").append(websiteLink));
     else link.before(websiteLink);
   });
+  $("footer li")
+    .filter((_, element) =>
+      /^Telegram\s*\[@HANDLE\]$/.test($(element).text().trim()),
+    )
+    .remove();
   return $.html();
 }
