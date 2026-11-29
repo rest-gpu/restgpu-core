@@ -255,5 +255,13 @@
     "sha256": "f2dde6f509b0045b360e66cf1e18c78f0f0de36cd0bf30c0ebb88f3ed5fa4af4",
     "type": "user-provided-video",
     "description": "REST node setup walkthrough; approximately 55 seconds."
+  },
+  {
+    "source": "local-repackage:/downloads/idlex-node-windows.zip",
+    "local": "/downloads/rest-node-windows.zip",
+    "bytes": 175957,
+    "sha256": "d60262f9a052fe1cd853550acefccbe414587966fa96431a5b2c5eace1505597",
+    "type": "rest-client-download",
+    "description": "Root directory renamed to rest-node; original client file payloads preserved."
   }
 ]
