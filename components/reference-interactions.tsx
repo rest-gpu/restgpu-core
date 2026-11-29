@@ -19,21 +19,21 @@ const navGroups: Record<string, [string, string, string][]> = {
   Network: [
     ["Idle planner", "Count the hours your GPU sits idle", "/idle-planner"],
     ["How it works", "Four steps from idle to earning", "/how-it-works"],
-    ["Run a node", "Hold $100 of $IDLEX, then set up", "/run-a-node"],
+    ["Run a node", "Hold $100 of $REST, then set up", "/run-a-node"],
     ["My Node", "Status, tier, work and rewards", "/node"],
-    ["Claim rewards", "Your node’s $IDLEX, hour by hour", "/claim"],
+    ["Claim rewards", "Your node’s $REST, hour by hour", "/claim"],
     ["Verify", "Recompute seals and rewards yourself", "/verify"],
     ["Explorer", "Every job, its nodes, receipts and payouts", "/explorer"],
   ],
   Build: [
-    ["Builder API", "API keys and top-ups in USDG or $IDLEX", "/build"],
+    ["Builder API", "API keys and top-ups in USDG or $REST", "/build"],
     ["Playground", "Run a job from your browser, no code", "/playground"],
     ["Agents", "Agents that buy and run compute", "/agents"],
     ["Open market", "Live asks · cheapest or fastest", "/market"],
     ["Rent a GPU", "Book a GPU by the hour", "/rent"],
     ["Docs", "Nodes, rewards, contracts", "/docs"],
   ],
-  $IDLEX: [
+  $REST: [
     ["Rewards", "Where one job’s money goes", "/rewards"],
     ["Tokenomics", "Supply and fair launch", "/tokenomics"],
     ["Roadmap", "Launch to open market", "/roadmap"],

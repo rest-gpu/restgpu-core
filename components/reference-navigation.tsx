@@ -12,7 +12,6 @@ import {
   Coins,
   Cpu,
   FileText,
-  Github,
   ListTree,
   Map,
   MonitorCog,
@@ -41,7 +40,7 @@ const intros: Record<string, { title: string; text: string; hint: string }> = {
     text: "One API for image and inference jobs, paid per job in USDG.",
     hint: "for builders",
   },
-  $IDLEX: {
+  $REST: {
     title: "The token behind verified work",
     text: "Rewards per epoch for nodes. 1B supply, 100% fair launch.",
     hint: "token",
@@ -141,7 +140,7 @@ function FeaturedCard({
   return (
     <div className="flex h-full flex-col rounded-xl bg-gray-50 p-4 shadow-control">
       <p className="font-mono text-2xs tracking-[0.08em] text-muted uppercase">
-        $IDLEX
+        $REST
       </p>
       <p className="mt-3 text-title-sm tabular-nums">1,000,000,000</p>
       <p className="text-xs text-muted">total supply · fixed</p>
@@ -288,24 +287,14 @@ function MobileNavigation({ groups, onClose }: Omit<Props, "menu">) {
         <div className="mt-1 flex flex-col gap-2 border-t border-line-soft p-2 pt-3">
           <div className="flex items-center gap-2">
             <a
-              href="https://x.com/idlexnetwork"
+              href="https://x.com/restgpux"
               onClick={onClose}
               target="_blank"
               rel="noreferrer"
-              aria-label="Idlex on X, @idlexnetwork"
+              aria-label="Idlex on X, @restgpux"
               className="inline-flex size-11 items-center justify-center rounded-full bg-gray-50 text-ink transition-colors hover:bg-subtle-hover"
             >
               <XLogo />
-            </a>
-            <a
-              href="https://github.com/idlexnetwork/idlex"
-              onClick={onClose}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Idlex on GitHub, idlexnetwork/idlex"
-              className="inline-flex size-11 items-center justify-center rounded-full bg-gray-50 text-ink transition-colors hover:bg-subtle-hover"
-            >
-              <Github aria-hidden="true" className="size-4" />
             </a>
           </div>
           <a
@@ -334,7 +323,7 @@ export function ReferenceNavigation({ menu, groups, onClose }: Props) {
   const items = groups[menu];
   if (!intro || !items) return null;
   const iconColor =
-    menu === "$IDLEX"
+    menu === "$REST"
       ? "group-hover/i:bg-pink-300"
       : menu === "Build"
         ? "group-hover/i:bg-lime"
