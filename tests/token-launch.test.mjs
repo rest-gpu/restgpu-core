@@ -7,7 +7,7 @@ test('prelaunch CA panel never publishes or copies an address before launch', ()
   const $ = load(renderContractPanel({contract: address, launchStatus: 'coming-soon'}));
   assert.ok($('[data-rest-copy-ca]').is(':disabled'));
   assert.equal($('[data-rest-copy-ca]').attr('data-rest-copy-ca'), '');
-  assert.ok($.text().includes('CA coming soon'));
+  assert.ok($.text().includes('Coming soon'));
   assert.ok(!$.html().includes(address));
 });
 test('CA copying requires both launch status and a valid configured address', () => {

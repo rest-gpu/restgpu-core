@@ -152,12 +152,13 @@
   outline-offset: 2px;
 }
 
-/* Official token address, enabled only after launch. */
-.rest-contract-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; padding: 16px 18px; border: 1px solid #c4def2; border-radius: 12px; background: linear-gradient(115deg, #e7f4ff, #f6fbff); }
-.rest-contract-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.rest-contract-value { margin-top: 5px; font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-.rest-contract-note { margin-top: 4px; font-size: 12px; color: var(--body); }
-.rest-contract-panel button { margin-left: auto; padding: 8px 12px; border-radius: 7px; background: var(--primary); color: var(--on-primary); font-size: 12px; font-weight: 500; }
-.rest-contract-panel button:disabled { opacity: .45; cursor: not-allowed; }
-.rest-contract-feedback { flex-basis: 100%; font-size: 12px; color: var(--body); }
+/* Compact official contract field. */
+.rest-contract-panel { width: fit-content; max-width: 100%; margin-top: 20px; }
+.rest-contract-label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; }
+.rest-contract-field { display: flex; align-items: center; gap: 12px; min-width: 240px; max-width: 100%; border: 1px solid var(--line, #dedede); border-radius: 6px; background: #fff; padding: 8px 10px 8px 12px; }
+.rest-contract-value { min-width: 0; color: var(--ink); font-family: var(--font-mono), monospace; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.rest-contract-field button { display: flex; flex: none; align-items: center; justify-content: center; margin-left: auto; padding: 2px; color: var(--ink); border-radius: 3px; }
+.rest-contract-field button:disabled { opacity: .4; cursor: not-allowed; }
+.rest-contract-field button:focus-visible { outline: 2px solid #89c8fa; outline-offset: 3px; }
+.rest-contract-feedback { display: block; margin-top: 6px; font-size: 12px; color: var(--body); }
 .rest-contract-feedback:empty { display: none; }
