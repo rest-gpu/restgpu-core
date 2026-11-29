@@ -14,3 +14,5 @@ export function updateEpochClocks(
   root: Document | HTMLElement,
   date?: Date,
 ): void;
+
+export function activateApiExampleTab(button: HTMLButtonElement): void;

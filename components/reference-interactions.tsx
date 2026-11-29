@@ -5,6 +5,7 @@ import { setNodeOperatingSystem } from "../lib/node-setup.mjs";
 import { ReferenceNavigation } from "./reference-navigation";
 import {
   activateConsoleTab,
+  activateApiExampleTab,
   activateHowStep,
   updateEpochClocks,
   toggleDocumentToc,
@@ -547,37 +548,7 @@ export default function ReferenceInteractions({ route }: { route: string }) {
         return;
       }
       if (button.closest("[data-reference-tabs=api]")) {
-        const tabs = button.closest("[role=tablist]")!;
-        all("[role=tab]", tabs).forEach((tab) =>
-          tab.setAttribute("aria-selected", String(tab === button)),
-        );
-        const panel = document.getElementById("api-panel");
-        if (panel) {
-          if (!panel.dataset.original) panel.dataset.original = panel.innerHTML;
-          if (button.textContent?.trim() === "response") {
-            const pre = document.createElement("pre");
-            pre.className = "p-4 font-mono text-xs leading-6 text-soft";
-            pre.textContent = JSON.stringify(
-              {
-                status: 402,
-                error: "Payment Required",
-                accepts: [
-                  {
-                    scheme: "exact",
-                    network: "Elysium",
-                    asset: "USDG",
-                    amount: "0.004",
-                  },
-                ],
-                note: "Reference response. Payment integration pending.",
-              },
-              null,
-              2,
-            );
-            panel.replaceChildren(pre);
-          } else panel.innerHTML = panel.dataset.original;
-          panel.setAttribute("aria-labelledby", button.id);
-        }
+        activateApiExampleTab(button);
         return;
       }
       if (button.hasAttribute("data-reference-copy")) {

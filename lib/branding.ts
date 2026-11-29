@@ -122,5 +122,11 @@ export function brandHtml(html: string): string {
       /^Telegram\s*\[@HANDLE\]$/.test($(element).text().trim()),
     )
     .remove();
+  $('[data-reference-tabs="api"] [role="tab"]').each((_, tab) => {
+    $(tab).attr(
+      "tabindex",
+      $(tab).attr("aria-selected") === "true" ? "0" : "-1",
+    );
+  });
   return $.html();
 }

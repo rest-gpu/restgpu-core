@@ -137,3 +137,17 @@
   flex-shrink: 0;
   white-space: nowrap;
 }
+
+/* Tab state drives appearance, including the initially captured curl tab. */
+[data-reference-tabs="api"] [role="tab"] {
+  background: transparent;
+  color: var(--muted);
+}
+[data-reference-tabs="api"] [role="tab"][aria-selected="true"] {
+  background: var(--subtle-hover);
+  color: var(--ink);
+}
+[data-reference-tabs="api"] [role="tab"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
