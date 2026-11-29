@@ -123,9 +123,7 @@ function restoreFixtureDetails($) {
             Number(epoch.receipts).toLocaleString() +
             " receipts \u00b7 root " +
             short(epoch.root) +
-            '</p></div><a class="text-xs text-muted underline decoration-transparent underline-offset-4 hover:decoration-current" href="https://robinhoodchain.blockscout.com/tx/' +
-            escape(epoch.chain.seal) +
-            '" target="_blank" rel="noreferrer" title="Original reference-network seal">Onchain</a></li>',
+            '</p></div><span class="text-xs text-muted" title="Reference receipt; REST settlement is not connected." data-reference-receipt>Reference</span></li>',
         )
         .join(""),
     );

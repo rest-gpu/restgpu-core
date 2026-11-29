@@ -246,5 +246,13 @@
     "bytes": 1313926,
     "sha256": "be0e83229b0ee8519406a8358ce8014f2d88df44f0d7f7c8d5e13114f61e786c",
     "type": "rest-brand-asset"
+  },
+  {
+    "source": "https://kinetiq.xyz/_next/static/immutable/media/elysium-logomark-wordmark-dark.1wlp-g1eratzd.svg",
+    "local": "/brand/elysium-mark.svg",
+    "bytes": 2421,
+    "sha256": "fde37b4c549bd9d47de5efe68681fac3133989390f3f09a11b00f56b939e1a8f",
+    "type": "official-elysium-logomark",
+    "description": "Logomark extracted from the official Elysium lockup with original path geometry and color preserved."
   }
 ]

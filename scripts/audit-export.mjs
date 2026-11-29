@@ -19,8 +19,41 @@ const docs = new Map(
 const issues = [];
 let references = 0;
 for (const [route, $] of docs) {
+  const expectedIcons =
+    JSON.parse(
+      fs.readFileSync(
+        "lib/reference/pages/" +
+          routes.find((entry) => entry.path === route).file +
+          ".json",
+        "utf8",
+      ),
+    )
+      .sections.map((section) => section.html)
+      .join("")
+      .split("M2.84 24h").length - 1;
+  const officialPath = load(
+    fs.readFileSync("public/brand/elysium-mark.svg", "utf8"),
+    { xmlMode: true },
+  )("path").attr("d");
+  const networkIcons = $('svg[data-network-icon="elysium"]');
+  if (networkIcons.length !== expectedIcons)
+    issues.push(route + " is missing an Elysium badge icon");
+  networkIcons.each((_, icon) => {
+    if ($(icon).find("path").attr("d") !== officialPath)
+      issues.push(route + " has incorrect Elysium artwork");
+  });
+  if (
+    $("path")
+      .toArray()
+      .some((el) => ($(el).attr("d") || "").startsWith("M2.84 24h"))
+  )
+    issues.push(route + " still uses the Robinhood feather");
+  if ($('a[href*="robinhood"]').length)
+    issues.push(route + " links to the previous chain");
   const visible = $.root().clone();
   visible.find("script,style").remove();
+  if (/robinhood|chain id 4663/i.test(visible.text()))
+    issues.push(route + " contains previous-chain text");
   if (/idlex/i.test(visible.text()))
     issues.push(route + " contains legacy brand text");
   $("[aria-label],[alt],[title],[placeholder],meta[content]").each((_, el) => {

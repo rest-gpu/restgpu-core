@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { elysiumIconPath } from "./elysium-icon";
 import { tokenMetadata } from "./token-metadata";
 export { tokenMetadata };
 
@@ -10,7 +11,11 @@ export function brandText(text: string): string {
     .replace(/idlex/gi, (name) =>
       name === "idlex" ? "rest" : tokenMetadata.name,
     )
-    .replace(/Robinhood Chain/g, "Elysium");
+    .replace(/Robinhood Chain/g, "Elysium")
+    .replace(
+      /Elysium \(chain id 4663\)/gi,
+      "Elysium (deployment chain ID configured by the operator)",
+    );
 }
 
 /** Brand rendered content without rewriting source snapshots or resource paths. */
@@ -32,10 +37,49 @@ export function brandHtml(html: string): string {
     "src",
     tokenMetadata.image,
   );
+  // Captured pages used the Robinhood feather even after their labels changed.
+  $("svg").each((_, element) => {
+    const icon = $(element);
+    if (
+      !icon
+        .find("path")
+        .toArray()
+        .some((path) => ($(path).attr("d") || "").startsWith("M2.84 24h"))
+    )
+      return;
+    icon.attr({
+      viewBox: "0 13.5 364 364",
+      "data-network-icon": "elysium",
+      fill: "currentColor",
+    });
+    icon
+      .empty()
+      .append(
+        $("<path>").attr({
+          d: elysiumIconPath,
+          "fill-rule": "evenodd",
+          "clip-rule": "evenodd",
+        }),
+      );
+    const parent = icon.parent();
+    const style = parent.attr("style");
+    if (style) parent.attr("style", style.replace(/#00c805/gi, "#2D7388"));
+  });
   $("a[href]").each((_, element) => {
     const link = $(element);
     const href = link.attr("href") || "";
-    if (/^https?:\/\/(?:www\.)?github\.com(?:\/|$)/i.test(href)) {
+    if (/^https?:\/\/[^/]*robinhood[^/]*(?:\/|$)/i.test(href)) {
+      // These are source-network transactions, not verified Elysium receipts.
+      link.replaceWith(
+        $("<span>")
+          .attr({
+            class: "text-xs text-muted",
+            title: "Reference receipt; REST settlement is not connected.",
+            "data-reference-receipt": "",
+          })
+          .text("Reference"),
+      );
+    } else if (/^https?:\/\/(?:www\.)?github\.com(?:\/|$)/i.test(href)) {
       link.remove();
     } else if (
       /^https?:\/\/(?:x|twitter)\.com\/idlexnetwork(?:[/?#]|$)/i.test(href)
