@@ -22,4 +22,4 @@ REST theme adaptation: illustration signal colors, fallback gradients, and green
 
 Film refresh: the vector mark uses the REST three-capsule-and-dot arrangement. Scenes use disjoint time ranges with six-frame fade-through transitions; the paused opening and chapter jumps land inside a readable scene. Payment labels show USD reference prices, without selecting a settlement token.
 
-The node setup page now uses the user-supplied `/videos/restr-install-video.mp4` (55.018 seconds). The original video was removed by the user. Its old poster is no longer attached to the player; metadata preloading enables a preview from the replacement footage.
+The node setup page now uses the user-supplied `/videos/restgpu-how-to-work.mp4` (55.018 seconds). The original video was removed by the user. Its old poster is no longer attached to the player; metadata preloading enables a preview from the replacement footage.

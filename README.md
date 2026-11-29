@@ -69,7 +69,7 @@ USDC is the intended payment token; its settlement integration remains pending. 
 
 - `public/brand/rest-token.png`: REST token image and site icon.
 - `public/brand/elysium-mark.svg`: Elysium network mark.
-- `public/videos/restr-install-video.mp4`: supplied REST installation walkthrough.
+- `public/videos/restgpu-how-to-work.mp4`: supplied REST installation walkthrough.
 - `public/downloads/rest-node-windows.zip`: Windows client download, with `rest-node/` as its extracted root directory.
 
 The Windows archive was repackaged with the REST folder name; its client file contents were preserved. Packaging does not establish production compatibility with REST services. The Linux setup view currently identifies its installer as unavailable.

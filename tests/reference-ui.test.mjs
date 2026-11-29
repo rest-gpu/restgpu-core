@@ -249,7 +249,7 @@ test("REST setup video and restored illustration mounts are present", () => {
   doc.body.innerHTML = setup.sections.map((s) => s.html).join("");
   const video = doc.querySelector("video");
   assert.ok(fs.existsSync("public" + video.getAttribute("src")));
-  assert.equal(video.getAttribute("src"), "/videos/restr-install-video.mp4");
+  assert.equal(video.getAttribute("src"), "/videos/restgpu-how-to-work.mp4");
   assert.equal(video.getAttribute("poster"), null);
   assert.equal(video.getAttribute("preload"), "metadata");
   const homeDoc = document();

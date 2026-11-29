@@ -249,10 +249,10 @@
     "description": "Logomark extracted from the official Elysium lockup with original path geometry and color preserved."
   },
   {
-    "source": "user-provided:restr-install-video.mp4",
-    "local": "/videos/restr-install-video.mp4",
-    "bytes": 5581770,
-    "sha256": "f2dde6f509b0045b360e66cf1e18c78f0f0de36cd0bf30c0ebb88f3ed5fa4af4",
+    "source": "user-provided:restgpu-how-to-work.mp4",
+    "local": "/videos/restgpu-how-to-work.mp4",
+    "bytes": 5488998,
+    "sha256": "f2242a626f3b879f1dc2f9f76b5b1895d8b4857f185f5a1d8d658888ec469701",
     "type": "user-provided-video",
     "description": "REST node setup walkthrough; approximately 55 seconds."
   },
