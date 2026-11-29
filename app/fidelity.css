@@ -120,3 +120,6 @@
     color: var(--on-primary);
   }
 }
+
+/* Keep the project URL readable in compact document footers. */
+[data-rest-website] { white-space: nowrap; flex-shrink: 0; }

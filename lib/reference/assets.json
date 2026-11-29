@@ -215,16 +215,16 @@
   {
     "source": "https://www.idlex.network/skill.md",
     "local": "/skill.md",
-    "bytes": 9158,
-    "sha256": "038ff59a71abd6054870c425045d3c28e212a2313b05539b08f5e4a5552c78fb",
-    "type": "original-reference-download"
+    "bytes": 9223,
+    "sha256": "83c41516a6f8e990841a74848fd5f92363005077016a1c23a27d07dab98753b4",
+    "type": "rest-branded-reference-text"
   },
   {
     "source": "https://www.idlex.network/changelog/feed.xml",
     "local": "/changelog/feed.xml",
-    "bytes": 25287,
-    "sha256": "3cf219b3a0e98f6c1a43a691b373deeca4321c54970cf5dc0ae434a069b32055",
-    "type": "original-reference-download"
+    "bytes": 24532,
+    "sha256": "a39677703277ff96a46901eda806007fa6c63c119006ed85744569dc7c4974de",
+    "type": "rest-branded-reference-text"
   },
   {
     "source": "https://www.idlex.network/videos/idlex-node-setup.mp4",
@@ -239,5 +239,12 @@
     "bytes": 58100,
     "sha256": "c3c0c0d8469a3c93feea73c4d88a6235791fbd15d60b00037bf3d478662f3c06",
     "description": "Original node setup video poster"
+  },
+  {
+    "source": "user-approved-rest-token-image",
+    "local": "/brand/rest-token.png",
+    "bytes": 1313926,
+    "sha256": "be0e83229b0ee8519406a8358ce8014f2d88df44f0d7f7c8d5e13114f61e786c",
+    "type": "rest-brand-asset"
   }
 ]

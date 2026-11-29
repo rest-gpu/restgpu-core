@@ -129,7 +129,7 @@ export function ReferenceJobFilm({
     <Film
       apiRef={api}
       initialFrame={frame || 0}
-      label="Animated film of one Idlex job: submit, match, run, verify, and settle."
+      label="Animated film of one REST job: submit, match, run, verify, and settle."
       onReady={handleReady}
     />
   ) : (

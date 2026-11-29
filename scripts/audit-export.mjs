@@ -19,6 +19,30 @@ const docs = new Map(
 const issues = [];
 let references = 0;
 for (const [route, $] of docs) {
+  const visible = $.root().clone();
+  visible.find("script,style").remove();
+  if (/idlex/i.test(visible.text()))
+    issues.push(route + " contains legacy brand text");
+  $("[aria-label],[alt],[title],[placeholder],meta[content]").each((_, el) => {
+    for (const attr of ["aria-label", "alt", "title", "placeholder", "content"])
+      if (/idlex/i.test($(el).attr(attr) || ""))
+        issues.push(route + " legacy metadata: " + attr);
+  });
+  if ($('img[src="/reference-assets/images/logo-tile.png"]').length)
+    issues.push(route + " uses the legacy logo");
+  if (!$('img[src="/brand/rest-token.png"]').length)
+    issues.push(route + " is missing the REST logo");
+  if ($('link[rel="icon"]').attr("href") !== "/brand/rest-token.png")
+    issues.push(route + " has the wrong favicon");
+  if ($('meta[name="token:ticker"]').attr("content") !== "$REST")
+    issues.push(route + " has the wrong ticker");
+  if (
+    $('meta[name="token:contract"]').attr("content") !==
+    "0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134"
+  )
+    issues.push(route + " has the wrong token contract");
+  if ($('a[href*="github.com"],a[href*="x.com/idlexnetwork"]').length)
+    issues.push(route + " has a legacy social link");
   $(
     "a[href],img[src],link[href],script[src],video[src],video[poster],source[src],audio[src]",
   ).each((_, el) => {

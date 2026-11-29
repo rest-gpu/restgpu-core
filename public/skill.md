@@ -1,25 +1,27 @@
 ---
-name: idlex
-description: Run GPU inference on the Idlex network (idlex.network), community home GPUs paid per verified job in USDG. Use when the user wants chat or text generation with Qwen2.5, text embeddings for search or RAG, image generation with Stable Diffusion, or text to speech, through Idlex, or mentions Idlex, idlex.network, an idx_ API key, a Compute Pass, x402 GPU jobs or the Idlex MCP server. Covers the OpenAI-compatible API, the native jobs API with webhooks, x402 pay-per-job for agents, live prices and limits, and a zero-dependency CLI for quoting and running jobs.
+name: rest
+description: Run GPU inference on the REST network (restgpu.xyz), community home GPUs paid per verified job in USDG. Use when the user wants chat or text generation with Qwen2.5, text embeddings for search or RAG, image generation with Stable Diffusion, or text to speech, through REST, or mentions REST, restgpu.xyz, an idx_ API key, a Compute Pass, x402 GPU jobs or the REST MCP server. Covers the OpenAI-compatible API, the native jobs API with webhooks, x402 pay-per-job for agents, live prices and limits, and a zero-dependency CLI for quoting and running jobs.
 ---
 
-# Idlex
+# REST
 
-Idlex runs AI jobs on idle home GPUs. A second node re-runs a share of the jobs to check them, and a job is charged
-only once it is verified; a job that fails or that no two nodes agree on is refunded. Payments go to the Idlex Holder
-Vault in USDG on Robinhood Chain.
+> REST integration preview. API examples describe the intended interface; live REST service endpoints and client releases must be configured before use.
 
-Base URL: `https://www.idlex.network` (always `www`; the bare domain answers with a redirect).
+REST runs AI jobs on idle home GPUs. A second node re-runs a share of the jobs to check them, and a job is charged
+only once it is verified; a job that fails or that no two nodes agree on is refunded. Payments go to the REST Holder
+Vault in USDG on Elysium.
+
+Base URL: `https://restgpu.xyz` (always `www`; the bare domain answers with a redirect).
 
 ## Pick the way in
 
 | The code you are writing | Use | Auth |
 |---|---|---|
-| An app or script that already uses an OpenAI SDK, or any app | OpenAI-compatible API, base URL `https://www.idlex.network/api/v1` | API key `idx_…` |
+| An app or script that already uses an OpenAI SDK, or any app | OpenAI-compatible API, base URL `https://restgpu.xyz/api/v1` | API key `idx_…` |
 | A backend that wants a price cap per job, webhooks or long jobs | Native jobs API, `POST /api/network/jobs` | API key `idx_…` |
-| An autonomous agent with its own wallet and no account | x402 per job, or the Idlex MCP server | the agent's wallet signs a USDG payment |
+| An autonomous agent with its own wallet and no account | x402 per job, or the REST MCP server | the agent's wallet signs a USDG payment |
 
-The user creates an API key on https://www.idlex.network/build after topping up a Compute Pass. You cannot create one
+The user creates an API key on https://restgpu.xyz/build after topping up a Compute Pass. You cannot create one
 for them: it takes their wallet's signature.
 
 ## Models today
@@ -37,7 +39,7 @@ Prices move: nodes ask 0.5× to 2× the listed price on the open market. Read th
 the user:
 
 ```bash
-node scripts/idlex.mjs models          # every model, listed price, nodes online now
+node scripts/rest.mjs models          # every model, listed price, nodes online now
 ```
 
 A model with 0 nodes online fails at once with 503 `no_node_online`. Check before you build a feature around one, and
@@ -49,7 +51,7 @@ handle that error in the code you write.
 from openai import OpenAI
 import os
 
-client = OpenAI(base_url="https://www.idlex.network/api/v1", api_key=os.environ["IDLEX_API_KEY"])
+client = OpenAI(base_url="https://restgpu.xyz/api/v1", api_key=os.environ["REST_API_KEY"])
 r = client.chat.completions.create(model="qwen2.5-7b", messages=[{"role": "user", "content": "Hi"}], max_tokens=256)
 print(r.choices[0].message.content)
 ```
@@ -57,12 +59,12 @@ print(r.choices[0].message.content)
 ```ts
 import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "https://www.idlex.network/api/v1", apiKey: process.env.IDLEX_API_KEY });
+const client = new OpenAI({ baseURL: "https://restgpu.xyz/api/v1", apiKey: process.env.REST_API_KEY });
 const audio = await client.audio.speech.create({ model: "kokoro-82m", voice: "nova", input: "Hello from a home GPU.", response_format: "wav" });
 ```
 
 Endpoints: `POST /v1/chat/completions`, `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, and
-`GET /v1/models`. Where it differs from OpenAI, write the code for Idlex, not for OpenAI:
+`GET /v1/models`. Where it differs from OpenAI, write the code for REST, not for OpenAI:
 
 - Decoding is greedy so a second node can repeat it. `temperature` and `top_p` are accepted and ignored; do not build
   "regenerate for variety" on it. Vary the prompt, or for images the `seed`.
@@ -72,8 +74,8 @@ Endpoints: `POST /v1/chat/completions`, `/v1/embeddings`, `/v1/images/generation
 - Text to speech returns a 24 kHz WAV. OpenAI voice names map to Kokoro voices (alloy, echo, fable, onyx, nova,
   shimmer), or pass a Kokoro voice (`af_heart`, `af_bella`, `af_nicole`, `am_michael`, `am_fenrir`, `bf_emma`,
   `bm_george`, `bm_fable`). Split text longer than 600 characters into several requests.
-- Each response carries the job: `idlex` in the JSON (`job_id`, `status`, `price_usdg`), or `x-idlex-job` and
-  `x-idlex-price-usdg` headers for audio. `status: "verifying"` means the answer arrived while a check runs; it is
+- Each response carries the job: `rest` in the JSON (`job_id`, `status`, `price_usdg`), or `x-rest-job` and
+  `x-rest-price-usdg` headers for audio. `status: "verifying"` means the answer arrived while a check runs; it is
   still charged only once verified.
 
 Errors use OpenAI's shape. Handle them:
@@ -106,26 +108,26 @@ model and its nodes online. Registering is free, but ask the user before registe
 ## Agents that pay for themselves
 
 An agent with its own wallet pays per job over x402 and needs no key: `POST /api/network/x402/jobs` answers 402 with
-the exact price, the agent signs a USDG transfer authorization for it and sends it again in `X-PAYMENT`. The Idlex MCP
+the exact price, the agent signs a USDG transfer authorization for it and sends it again in `X-PAYMENT`. The REST MCP
 server does this with hard spend caps; prefer it over hand-written signing. Setup:
-https://www.idlex.network/agents#toolkit
+https://restgpu.xyz/agents#toolkit
 
 ## The CLI in this skill
 
-`scripts/idlex.mjs` needs Node.js 18 or newer and nothing else.
+`scripts/rest.mjs` needs Node.js 18 or newer and nothing else.
 
 ```bash
-node scripts/idlex.mjs models                                   # free
-node scripts/idlex.mjs quote voice "Hello there"                # free: price and nodes online
-node scripts/idlex.mjs job 0x…                                  # free: status and output of a job
-node scripts/idlex.mjs run text "Write a haiku about GPUs" --max-usdg 0.005
-node scripts/idlex.mjs run image "a lighthouse at dusk" --model sd15 --out lighthouse.png
-node scripts/idlex.mjs run voice "Welcome back." --voice bf_emma --out welcome.wav
-node scripts/idlex.mjs run embed "first text" "second text" --out vectors.json
-node scripts/idlex.mjs run mesh chair.png --out chair.glb --max-usdg 0.02
+node scripts/rest.mjs models                                   # free
+node scripts/rest.mjs quote voice "Hello there"                # free: price and nodes online
+node scripts/rest.mjs job 0x…                                  # free: status and output of a job
+node scripts/rest.mjs run text "Write a haiku about GPUs" --max-usdg 0.005
+node scripts/rest.mjs run image "a lighthouse at dusk" --model sd15 --out lighthouse.png
+node scripts/rest.mjs run voice "Welcome back." --voice bf_emma --out welcome.wav
+node scripts/rest.mjs run embed "first text" "second text" --out vectors.json
+node scripts/rest.mjs run mesh chair.png --out chair.glb --max-usdg 0.02
 ```
 
-`run` spends from the user's Compute Pass: it reads `IDLEX_API_KEY` from the environment, quotes first, and refuses a
+`run` spends from the user's Compute Pass: it reads `REST_API_KEY` from the environment, quotes first, and refuses a
 job above `--max-usdg` (default 0.01 USDG). Use it to check that a model is up and what it returns before you write
 code around it.
 
@@ -133,13 +135,13 @@ code around it.
 
 - **Ask before spending.** Free: `models`, `quote`, `job`, `GET /v1/models`, the market. Anything else runs a paid job.
   Run one only when the user asked for it or agreed, and say what it costs.
-- **Keys stay out of code.** Read `IDLEX_API_KEY` from the environment or the project's secret store. Never write a
-  key into source, a commit, a log line or a client-side bundle; the browser must call your server, not Idlex, with it.
+- **Keys stay out of code.** Read `REST_API_KEY` from the environment or the project's secret store. Never write a
+  key into source, a commit, a log line or a client-side bundle; the browser must call your server, not REST, with it.
 - **Never ask for a private key.** Wallets, top-ups, API keys and caps are the user's to handle on
-  https://www.idlex.network/build. An agent wallet for x402 is configured by the user in the MCP server's environment.
+  https://restgpu.xyz/build. An agent wallet for x402 is configured by the user in the MCP server's environment.
 - **Suggest a cap.** A key can carry a spend cap per epoch; recommend one for anything that runs unattended.
 - **Outputs are public.** The prompt of a key's job is shown only to that key's owner, but the output (text, image,
   audio) is stored by the network and shown in the public Explorer so anyone can check it, and nodes run by strangers
   see the prompt. Never send secrets or personal data, and tell the user this before they build on it.
 - Facts here can go stale. When something disagrees with the live API, trust the API and the docs at
-  https://www.idlex.network/docs#api.
+  https://restgpu.xyz/docs#api.

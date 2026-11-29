@@ -419,7 +419,7 @@ export default function ReferenceInteractions({ route }: { route: string }) {
             ? "a rig glowing at night"
             : kind === "Embeddings"
               ? "Useful compute from idle GPUs"
-              : "In two sentences: why does Idlex re-run some jobs on a second node?";
+              : "In two sentences: why does REST re-run some jobs on a second node?";
       }
       let extra = main.querySelector<HTMLElement>("[data-job-fields]");
       if (!extra) {
@@ -625,7 +625,7 @@ export default function ReferenceInteractions({ route }: { route: string }) {
             code.dataset.windows = code.textContent || "";
           code.textContent =
             text === "Linux"
-              ? "curl -fsSL https://raw.githubusercontent.com/idlexnetwork/idlex/main/install.sh -o install.sh\nbash install.sh"
+              ? "# REST node installer URL is not configured."
               : code.dataset.windows;
         }
         return;

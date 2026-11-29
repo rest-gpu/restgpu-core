@@ -8,12 +8,25 @@ export const metadata: Metadata = {
   other: {
     "token:ticker": tokenMetadata.ticker,
     "project:website": tokenMetadata.website,
+    "token:contract": tokenMetadata.contract,
   },
-  twitter: { card: "summary", site: tokenMetadata.xHandle },
-  title: "Idlex — Your idle GPU, earning",
-  description:
-    "The GPU supply network. Idle rigs in, verified compute out. Elysium edition.",
-  icons: { icon: "/reference-assets/images/logo-tile.png" },
+  twitter: {
+    card: "summary",
+    site: tokenMetadata.xHandle,
+    title: "REST | GPU Supply Network",
+    description: tokenMetadata.description,
+    images: [tokenMetadata.image],
+  },
+  openGraph: {
+    title: "REST | GPU Supply Network",
+    description: tokenMetadata.description,
+    siteName: tokenMetadata.name,
+    url: tokenMetadata.website,
+    images: [{ url: tokenMetadata.image, alt: "REST token" }],
+  },
+  title: "REST — Your idle GPU, earning",
+  description: tokenMetadata.description,
+  icons: { icon: tokenMetadata.image, apple: tokenMetadata.image },
 };
 export default function RootLayout({
   children,

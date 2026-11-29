@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { tokenMetadata } from "../lib/token-metadata";
 import { useEffect, useRef, type CSSProperties } from "react";
 import {
   ArrowRight,
@@ -224,18 +225,18 @@ function MobileNavigation({ groups, onClose }: Omit<Props, "menu">) {
           <a
             href="/"
             onClick={onClose}
-            aria-label="Idlex, back to top"
+            aria-label="REST, back to top"
             className="flex items-center gap-2 font-wordmark text-[0.9375rem] font-bold"
           >
             <img
-              src="/reference-assets/images/logo-tile.png"
+              src={tokenMetadata.image}
               width={128}
               height={128}
               alt=""
               aria-hidden="true"
               className="flex-none rounded-[24%] shadow-[0_0_0_1px_#0c0e0d14] size-[1.55em]"
             />
-            <span className="tracking-[0.14em] uppercase">Idlex</span>
+            <span className="tracking-[0.14em] uppercase">REST</span>
           </a>
           <button
             type="button"
@@ -291,7 +292,7 @@ function MobileNavigation({ groups, onClose }: Omit<Props, "menu">) {
               onClick={onClose}
               target="_blank"
               rel="noreferrer"
-              aria-label="Idlex on X, @restgpux"
+              aria-label="REST on X, @restgpux"
               className="inline-flex size-11 items-center justify-center rounded-full bg-gray-50 text-ink transition-colors hover:bg-subtle-hover"
             >
               <XLogo />
