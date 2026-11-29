@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   other: {
     "token:ticker": tokenMetadata.ticker,
     "project:website": tokenMetadata.website,
-    "token:contract": tokenMetadata.contract,
+    "token:status": tokenMetadata.launchStatus,
+    ...(tokenMetadata.launchStatus === "live" && tokenMetadata.contract
+      ? { "token:contract": tokenMetadata.contract }
+      : {}),
   },
   twitter: {
     card: "summary",

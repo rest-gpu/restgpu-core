@@ -9,7 +9,7 @@ This repository contains the REST GPU web application: its public website, node 
 - Website: https://restgpu.xyz
 - X: https://x.com/restgpux
 - Token: $REST
-- Project-configured token address: `0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134`
+- Token status: coming soon; no contract address published. Set both `launchStatus: "live"` and the verified `contract` in `lib/token-metadata.ts` after launch to enable CA copying.
 
 ## Platform experience
 

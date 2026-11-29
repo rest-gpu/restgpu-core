@@ -553,6 +553,21 @@ export default function ReferenceInteractions({ route }: { route: string }) {
         activateApiExampleTab(button);
         return;
       }
+      if (button.hasAttribute("data-rest-copy-ca")) {
+        const address = button.dataset.restCopyCa || "";
+        if (button.disabled || !/^0x[0-9a-fA-F]{40}$/.test(address)) return;
+        const status = button.closest("[data-rest-contract-panel]")?.querySelector('[role="status"]');
+        if (!navigator.clipboard) {
+          if (status) status.textContent = "Copy unavailable. Select the address to copy it.";
+          return;
+        }
+        void navigator.clipboard.writeText(address).then(() => {
+          if (status) status.textContent = "Contract address copied.";
+        }).catch(() => {
+          if (status) status.textContent = "Copy unavailable. Select the address to copy it.";
+        });
+        return;
+      }
       if (button.hasAttribute("data-reference-copy")) {
         const parent = button.closest("div")?.parentElement;
         const code =

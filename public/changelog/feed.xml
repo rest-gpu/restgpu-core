@@ -3,7 +3,7 @@
   <channel>
     <title>REST changelog</title>
     <link>https://restgpu.xyz/changelog</link>
-    <atom:link href="https://restgpu.xyz/changelog/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://restgpu.xyz/changelog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Everything that shipped on the REST network, newest first. Each entry is live on restgpu.xyz or released on GitHub.</description>
     <language>en</language>
     <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#3d-models-beta</guid>
       <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
       <category>Feature</category>
-      <description>A fifth job type: drop in a picture of an object and get a textured 3D model back as a GLB, for 0.01 USDC. TripoSG (VAST-AI) makes the shape on a community GPU and the node paints it with the picture's own colours. Turn it in the Playground, open it in Blender or a game engine. Like every job it gets a receipt, and a second node re-runs checked jobs: the two models must have the same shape on a 32³ grid. The picture stays private. Node owners with an NVIDIA card of 6 GB or more add it on client 0.7 with node src/agent.ts model add triposg. https://restgpu.xyz/playground</description>
+      <description>A fifth job type: drop in a picture of an object and get a textured 3D model back as a GLB, for 0.01 USDC. TripoSG (VAST-AI) makes the shape on a community GPU and the node paints it with the picture&apos;s own colours. Turn it in the Playground, open it in Blender or a game engine. Like every job it gets a receipt, and a second node re-runs checked jobs: the two models must have the same shape on a 32&#xb3; grid. The picture stays private. Node owners with an NVIDIA card of 6 GB or more add it on client 0.7 with node src/agent.ts model add triposg. https://restgpu.xyz/playground</description>
     </item>
     <item>
       <title>Open market v2: prices that follow demand</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#open-market-v2</guid>
       <pubDate>Sat, 28 Nov 2026 11:59:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Node owners can turn on auto-pricing on My Node: every minute the scheduler moves their asks with demand, from the base asks they set, 15% under them while no job waits and 15% more for each waiting job per node, always within 0.5× to 2× the listed price. A job keeps the price it was matched at. The Open market page now shows the market in numbers: verified jobs per day split into paid, free trial and team jobs, USDC paid, wait and run times per model, the fill rate and the best ask per model over 7 days. https://restgpu.xyz/market</description>
+      <description>Node owners can turn on auto-pricing on My Node: every minute the scheduler moves their asks with demand, from the base asks they set, 15% under them while no job waits and 15% more for each waiting job per node, always within 0.5&#xd7; to 2&#xd7; the listed price. A job keeps the price it was matched at. The Open market page now shows the market in numbers: verified jobs per day split into paid, free trial and team jobs, USDC paid, wait and run times per model, the fill rate and the best ask per model over 7 days. https://restgpu.xyz/market</description>
     </item>
     <item>
       <title>Rewards by job type</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#rewards-by-job-type</guid>
       <pubDate>Sat, 28 Nov 2026 11:58:00 GMT</pubDate>
       <category>Feature</category>
-      <description>A verified job now earns from its job type's range: a heavier job type has a higher range than a short text or an embedding. Same V2 pool, same hourly cap, same claim, and each draw is capped at the pool's maximum for the hour, the per-job bound NodeRewardsV2 checks onchain. Each hour's proof lists its table and every receipt's job type, so the Verify page recomputes every draw. The live table is on the Rewards page. https://restgpu.xyz/rewards</description>
+      <description>A verified job now earns from its job type&apos;s range: a heavier job type has a higher range than a short text or an embedding. Same V2 pool, same hourly cap, same claim, and each draw is capped at the pool&apos;s maximum for the hour, the per-job bound NodeRewardsV2 checks onchain. Each hour&apos;s proof lists its table and every receipt&apos;s job type, so the Verify page recomputes every draw. The live table is on the Rewards page. https://restgpu.xyz/rewards</description>
     </item>
     <item>
       <title>Free runs in the Playground</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#byo-model-beta</guid>
       <pubDate>Fri, 27 Nov 2026 11:56:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Register a GGUF text model from Hugging Face (one file at a pinned commit, its SHA-256 checked against Hugging Face's, up to 10 GB) and call it like any REST model, from the API, /v1/chat/completions, x402 or the MCP toolkit. It is priced like the Qwen2.5 model of its size class. Node owners opt in per model with node src/agent.ts model add byo-… --trust on client 0.6, and a second node checks it like every text job. https://restgpu.xyz/build#byo</description>
+      <description>Register a GGUF text model from Hugging Face (one file at a pinned commit, its SHA-256 checked against Hugging Face&apos;s, up to 10 GB) and call it like any REST model, from the API, /v1/chat/completions, x402 or the MCP toolkit. It is priced like the Qwen2.5 model of its size class. Node owners opt in per model with node src/agent.ts model add byo-&#x2026; --trust on client 0.6, and a second node checks it like every text job. https://restgpu.xyz/build#byo</description>
     </item>
     <item>
       <title>Every job gets a receipt card</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#job-receipt-cards</guid>
       <pubDate>Fri, 27 Nov 2026 11:55:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Share any verified job from the Explorer or straight from the Playground: its link now previews as a receipt card with the output (the image, the voice's waveform or the text), the model, the GPU that ran it, the node that checked it and what it cost. Post on X, copy the link or download the card. A builder's prompt is never on it. https://restgpu.xyz/explorer</description>
+      <description>Share any verified job from the Explorer or straight from the Playground: its link now previews as a receipt card with the output (the image, the voice&apos;s waveform or the text), the model, the GPU that ran it, the node that checked it and what it cost. Post on X, copy the link or download the card. A builder&apos;s prompt is never on it. https://restgpu.xyz/explorer</description>
     </item>
     <item>
       <title>A daily card for your node</title>
@@ -61,7 +61,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#node-card</guid>
       <pubDate>Fri, 27 Nov 2026 11:54:00 GMT</pubDate>
       <category>Feature</category>
-      <description>My Node now has Share today's card: a picture of your node's last 24 hours (jobs verified, other nodes' jobs checked, $REST earned, uptime and a 7-day bar) with Post on X, Copy link and Download PNG. The link and the picture never show your wallet; the node key only if you turn it on. https://restgpu.xyz/node</description>
+      <description>My Node now has Share today&apos;s card: a picture of your node&apos;s last 24 hours (jobs verified, other nodes&apos; jobs checked, &#x24;REST earned, uptime and a 7-day bar) with Post on X, Copy link and Download PNG. The link and the picture never show your wallet; the node key only if you turn it on. https://restgpu.xyz/node</description>
     </item>
     <item>
       <title>The REST skill for coding agents</title>
@@ -85,7 +85,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#node-client-0-4</guid>
       <pubDate>Thu, 26 Nov 2026 11:51:00 GMT</pubDate>
       <category>Release</category>
-      <description>node src/agent.ts dashboard opens a live page of every node on your PC at 127.0.0.1:7777: what each card is doing, its last jobs, the GPU's temperature, load, VRAM and power, its tier, uptime and rewards. node src/agent.ts doctor checks the driver, the AI runtimes, free disk, the network and your clock, the wallet link, the holding minimum and whether the node is online, and gives the fix for each problem. status shows each node's jobs, uptime, client and rewards in the terminal, also as JSON. --max-temp sets the temperature the node pauses at (60 to 90 °C). Works on rigs with --gpu all. https://restgpu.xyz/run-a-node#install</description>
+      <description>node src/agent.ts dashboard opens a live page of every node on your PC at 127.0.0.1:7777: what each card is doing, its last jobs, the GPU&apos;s temperature, load, VRAM and power, its tier, uptime and rewards. node src/agent.ts doctor checks the driver, the AI runtimes, free disk, the network and your clock, the wallet link, the holding minimum and whether the node is online, and gives the fix for each problem. status shows each node&apos;s jobs, uptime, client and rewards in the terminal, also as JSON. --max-temp sets the temperature the node pauses at (60 to 90 &#xb0;C). Works on rigs with --gpu all. https://restgpu.xyz/run-a-node#install</description>
     </item>
     <item>
       <title>Node client 0.3: rigs</title>
@@ -101,7 +101,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#network-status</guid>
       <pubDate>Thu, 26 Nov 2026 11:49:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>Is the network running? The scheduler's heartbeat for every minute of the last 24 hours, the last hourly reward round and epoch seal with their transactions, GPU nodes online and jobs in the last 24 hours, each marked running, degraded or down. Also at GET /api/network/status. https://restgpu.xyz/status</description>
+      <description>Is the network running? The scheduler&apos;s heartbeat for every minute of the last 24 hours, the last hourly reward round and epoch seal with their transactions, GPU nodes online and jobs in the last 24 hours, each marked running, degraded or down. Also at GET /api/network/status. https://restgpu.xyz/status</description>
     </item>
     <item>
       <title>Node uptime</title>
@@ -133,7 +133,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#node-client-v0-4-0</guid>
       <pubDate>Mon, 23 Nov 2026 11:45:00 GMT</pubDate>
       <category>Release</category>
-      <description>Embedding jobs, the model add qwen2.5-7b command, NVDA payout checks in verify-proofs.ts (with --deep to rebuild every holding from $REST transfers), and extend-rental and --api-key in the builder CLI. https://github.com/restnetwork/rest/releases/tag/v0.4.0</description>
+      <description>Embedding jobs, the model add qwen2.5-7b command, NVDA payout checks in verify-proofs.ts (with --deep to rebuild every holding from &#x24;REST transfers), and extend-rental and --api-key in the builder CLI. https://github.com/restnetwork/rest/releases/tag/v0.4.0</description>
     </item>
     <item>
       <title>Changelog and RSS feed</title>
@@ -149,7 +149,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#extend-booking</guid>
       <pubDate>Sun, 22 Nov 2026 11:43:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Add hours to a running booking from the Rent page or the builder CLI, at the booking's own hourly rate, up to 24 hours ahead. It is refused if the owner changed the rate or took the GPU off rent. https://restgpu.xyz/rent</description>
+      <description>Add hours to a running booking from the Rent page or the builder CLI, at the booking&apos;s own hourly rate, up to 24 hours ahead. It is refused if the owner changed the rate or took the GPU off rent. https://restgpu.xyz/rent</description>
     </item>
     <item>
       <title>Holder minimum for NVDA, set by a signed rule</title>
@@ -157,7 +157,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#holder-minimum</guid>
       <pubDate>Sun, 22 Nov 2026 11:42:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>From epoch 18, wallets that hold at least 2,000,000 $REST for a whole epoch share the Holder Vault's NVDA. Running a node still needs the node minimum. Each of the 10 whitelisted team devices counts as 291 times the holder minimum. The rule is signed, applies from the next epoch, and every payout's split and weights are public. https://restgpu.xyz/rewards</description>
+      <description>From epoch 18, wallets that hold at least 2,000,000 &#x24;REST for a whole epoch share the Holder Vault&apos;s NVDA. Running a node still needs the node minimum. Each of the 10 whitelisted team devices counts as 291 times the holder minimum. The rule is signed, applies from the next epoch, and every payout&apos;s split and weights are public. https://restgpu.xyz/rewards</description>
     </item>
     <item>
       <title>Job webhooks for the builder API</title>
@@ -173,7 +173,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#my-node-settings</guid>
       <pubDate>Sun, 22 Nov 2026 11:40:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Node owners change their hourly rent and market asks on their node's page, signed with the owner wallet, without restarting the node. https://restgpu.xyz/node</description>
+      <description>Node owners change their hourly rent and market asks on their node&apos;s page, signed with the owner wallet, without restarting the node. https://restgpu.xyz/node</description>
     </item>
     <item>
       <title>Book a GPU from the Rent page</title>
@@ -197,7 +197,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#holder-payout-checks</guid>
       <pubDate>Sat, 21 Nov 2026 11:37:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>Every NVDA payout to holders now publishes its split, and the Verify page recomputes it: the wallets paid, the amounts and the team devices' share. https://restgpu.xyz/verify</description>
+      <description>Every NVDA payout to holders now publishes its split, and the Verify page recomputes it: the wallets paid, the amounts and the team devices&apos; share. https://restgpu.xyz/verify</description>
     </item>
     <item>
       <title>Qwen2.5 7B for bigger cards</title>
@@ -245,7 +245,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#reputation-tiers</guid>
       <pubDate>Thu, 19 Nov 2026 11:31:00 GMT</pubDate>
       <category>Feature</category>
-      <description>New, Steady and Trusted, from each node's public record. Bigger jobs go to steadier nodes first; the reward per job is the same at every tier. https://restgpu.xyz/run-a-node</description>
+      <description>New, Steady and Trusted, from each node&apos;s public record. Bigger jobs go to steadier nodes first; the reward per job is the same at every tier. https://restgpu.xyz/run-a-node</description>
     </item>
     <item>
       <title>Public team device weight</title>
@@ -253,7 +253,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#team-device-weight</guid>
       <pubDate>Thu, 19 Nov 2026 11:30:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>The weight of the whitelisted team devices in the Holder Vault's NVDA split is set by a signed rule and shown publicly, with every change in its history. https://restgpu.xyz/rewards</description>
+      <description>The weight of the whitelisted team devices in the Holder Vault&apos;s NVDA split is set by a signed rule and shown publicly, with every change in its history. https://restgpu.xyz/rewards</description>
     </item>
     <item>
       <title>Agent toolkit (beta)</title>
@@ -309,7 +309,7 @@
       <guid isPermaLink="true">https://restgpu.xyz/changelog#hourly-rewards</guid>
       <pubDate>Wed, 18 Nov 2026 11:23:00 GMT</pubDate>
       <category>Feature</category>
-      <description>Node rewards are credited every hour next to the 6-hour epochs, with each hour's rules set onchain before it starts. https://restgpu.xyz/claim</description>
+      <description>Node rewards are credited every hour next to the 6-hour epochs, with each hour&apos;s rules set onchain before it starts. https://restgpu.xyz/claim</description>
     </item>
     <item>
       <title>Team test jobs, disclosed</title>
@@ -320,20 +320,20 @@
       <description>While demand grows, the team sends jobs to keep nodes busy. They carry no USDC payment by default and go through the same checks and rewards as any job.</description>
     </item>
     <item>
-      <title>Contracts source-verified</title>
+      <title>Contract verification planned</title>
       <link>https://restgpu.xyz/changelog#contracts-verified</link>
       <guid isPermaLink="true">https://restgpu.xyz/changelog#contracts-verified</guid>
       <pubDate>Tue, 17 Nov 2026 11:21:00 GMT</pubDate>
       <category>Transparency</category>
-      <description>The REST contracts on Elysium are source-verified on Sourcify and Blockscout.</description>
+      <description>Contract deployment and source verification on Elysium are planned.</description>
     </item>
     <item>
-      <title>Network live</title>
+      <title>Network launch coming soon</title>
       <link>https://restgpu.xyz/changelog#network-live</link>
       <guid isPermaLink="true">https://restgpu.xyz/changelog#network-live</guid>
       <pubDate>Tue, 17 Nov 2026 11:20:00 GMT</pubDate>
       <category>Launch</category>
-      <description>No waitlist: download the node client, link it to your wallet with one signature in the browser, and start taking jobs. https://restgpu.xyz/run-a-node</description>
+      <description>REST is preparing to launch. Node activation details will be published after deployment. https://restgpu.xyz/run-a-node</description>
     </item>
   </channel>
 </rss>

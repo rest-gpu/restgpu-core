@@ -79,11 +79,12 @@ for (const [route, $] of docs) {
     issues.push(route + " has the wrong favicon");
   if ($('meta[name="token:ticker"]').attr("content") !== "$REST")
     issues.push(route + " has the wrong ticker");
-  if (
-    $('meta[name="token:contract"]').attr("content") !==
-    "0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134"
-  )
-    issues.push(route + " has the wrong token contract");
+  if ($('meta[name="token:contract"]').length || /0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134/i.test(visible.text()))
+    issues.push(route + " publishes a contract before launch");
+  if (/\$REST (?:is live|live on)|contracts are live|Launched on Elysium|Jobs (?:have been )?running since epoch 0/i.test(visible.text()))
+    issues.push(route + " contains stale token launch claims");
+  if (route === "/" && (!$('[data-rest-contract-panel]').length || !$('[data-rest-copy-ca]:disabled').length))
+    issues.push("Homepage is missing the disabled prelaunch CA panel");
   if ($('a[href*="github.com"],a[href*="x.com/idlexnetwork"]').length)
     issues.push(route + " has a legacy social link");
   $(

@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { applyPrelaunchHtml } from "./token-launch.mjs";
 import { applyElysiumPalette } from "./elysium-palette.mjs";
 import { elysiumIconPath } from "./elysium-icon";
 import { tokenMetadata } from "./token-metadata";
@@ -144,5 +145,5 @@ export function brandHtml(html: string): string {
       $(tab).attr("aria-selected") === "true" ? "0" : "-1",
     );
   });
-  return $.html();
+  return tokenMetadata.launchStatus === "live" ? $.html() : applyPrelaunchHtml($.html(), tokenMetadata);
 }

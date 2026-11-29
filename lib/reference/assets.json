@@ -222,8 +222,8 @@
   {
     "source": "https://www.idlex.network/changelog/feed.xml",
     "local": "/changelog/feed.xml",
-    "bytes": 24532,
-    "sha256": "1700f164fa1236d6beb4b2bb8cdb17ae8e09965c3c01298bac48e753f99d4f2a",
+    "bytes": 24654,
+    "sha256": "b3d2fe20b564df850f6fdfcb037e91d6d024ca6369e133548514a0964d2920ae",
     "type": "rest-branded-reference-text"
   },
   {
