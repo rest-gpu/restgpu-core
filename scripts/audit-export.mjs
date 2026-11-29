@@ -64,6 +64,10 @@ for (const [route, $] of docs) {
     issues.push(route + " contains previous-chain text");
   if (/usdg/i.test(visible.text()) || $('a[href*="paxos.com/usdg"]').length)
     issues.push(route + " contains previous payment token metadata");
+  if ($('path').toArray().some((el) => ($(el).attr('d') || '').startsWith('M69.092 15.352')))
+    issues.push(route + " contains the old token illustration");
+  if (route === "/" && $('#how-stage img[data-rest-token-art][src="/brand/rest-token.png"]').length !== 2)
+    issues.push("Walkthrough is missing REST token images");
   if (/idlex/i.test(visible.text()))
     issues.push(route + " contains legacy brand text");
   $("[aria-label],[alt],[title],[placeholder],meta[content]").each((_, el) => {

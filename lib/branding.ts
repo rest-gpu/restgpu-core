@@ -49,6 +49,18 @@ export function brandHtml(html: string): string {
   // Captured pages used the Robinhood feather even after their labels changed.
   $("svg").each((_, element) => {
     const icon = $(element);
+    if (icon.find("path").toArray().some((path) => ($(path).attr("d") || "").startsWith("M69.092 15.352"))) {
+      icon.replaceWith($("<img>").attr({
+        src: tokenMetadata.image,
+        alt: "REST token",
+        width: "100",
+        height: "100",
+        "data-rest-token-art": "",
+        class: (icon.attr("class") || "").replace(/idlex-mark/g, "rest-token-art") + " rounded-full object-contain",
+      }));
+      return;
+    }
+
     if (icon.find("path").toArray().some((path) => ($(path).attr("d") || "").startsWith("M96.8933 0.3623"))) {
       icon.replaceWith($("<span>").attr({ "data-payment-token": "usdc", class: "text-xs font-semibold" }).text("USDC"));
       return;
