@@ -58,7 +58,7 @@ export default function FaithfulSite({ route = "/" }: { route?: string }) {
       <>
         <div
           style={{ display: "contents" }}
-          dangerouslySetInnerHTML={{ __html: frame.defs }}
+          dangerouslySetInnerHTML={{ __html: brandHtml(frame.defs) }}
         />
         {page.sections.map((section) => (
           <ReferenceSection key={section.name} section={section} />
@@ -71,7 +71,7 @@ export default function FaithfulSite({ route = "/" }: { route?: string }) {
       <div
         style={{ display: "contents" }}
         dangerouslySetInnerHTML={{
-          __html: frame.defs + brandHtml(frame.header),
+          __html: brandHtml(frame.defs + frame.header),
         }}
       />
       <main className={page.mainClass}>

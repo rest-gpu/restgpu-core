@@ -14,7 +14,7 @@
   max-height: 90vh;
 }
 .reference-dialog::backdrop {
-  background: #07110bb3;
+  background: #091725b3;
   backdrop-filter: blur(6px);
 }
 .reference-dialog img {

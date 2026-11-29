@@ -2,6 +2,7 @@
 import path from "node:path";
 import crypto from "node:crypto";
 import { load } from "cheerio";
+import { applyElysiumPalette } from "../lib/elysium-palette.mjs";
 const routes = JSON.parse(fs.readFileSync("lib/reference/routes.json", "utf8"));
 const docs = new Map(
   routes.map((route) => [
@@ -50,6 +51,13 @@ for (const [route, $] of docs) {
     issues.push(route + " still uses the Robinhood feather");
   if ($('a[href*="robinhood"]').length)
     issues.push(route + " links to the previous chain");
+  $("[style],[fill],[stroke],[stop-color]").each((_, element) => {
+    for (const attr of ["style", "fill", "stroke", "stop-color"]) {
+      const value = $(element).attr(attr) || "";
+      if (applyElysiumPalette(value) !== value)
+        issues.push(route + " has an old theme color in " + attr);
+    }
+  });
   const visible = $.root().clone();
   visible.find("script,style").remove();
   if (/robinhood|chain id 4663/i.test(visible.text()))
@@ -122,6 +130,18 @@ for (const asset of assets) {
   const bytes = fs.readFileSync("public" + asset.local);
   if (crypto.createHash("sha256").update(bytes).digest("hex") !== asset.sha256)
     issues.push("Asset hash mismatch: " + asset.local);
+}
+for (const file of [
+  "app/reference.css",
+  "app/fidelity.css",
+  "lib/reference-art/hero.mjs",
+  "lib/reference-art/film.mjs",
+  "lib/reference-art/mini-gpu.mjs",
+  "lib/reference-art/backdrop.mjs",
+]) {
+  const text = fs.readFileSync(file, "utf8");
+  if (applyElysiumPalette(text) !== text)
+    issues.push(file + " contains legacy palette values");
 }
 console.log(
   JSON.stringify(

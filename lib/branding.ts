@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { applyElysiumPalette } from "./elysium-palette.mjs";
 import { elysiumIconPath } from "./elysium-icon";
 import { tokenMetadata } from "./token-metadata";
 export { tokenMetadata };
@@ -20,7 +21,7 @@ export function brandText(text: string): string {
 
 /** Brand rendered content without rewriting source snapshots or resource paths. */
 export function brandHtml(html: string): string {
-  const $ = load(html, {}, false);
+  const $ = load(applyElysiumPalette(html), {}, false);
   $("*")
     .contents()
     .each((_, node) => {
