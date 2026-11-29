@@ -1,61 +1,104 @@
-﻿# IDLEX UI fork
+﻿# REST GPU
 
-Next.js 16 / React 19 / TypeScript fork of the public IDLEX interface at https://www.idlex.network/ . The implementation preserves the original design rather than adapting its product model to a new chain. Only literal Robinhood Chain branding is replaced with Elysium, as requested; further product and Elysium integration changes await guidance.
+REST GPU is a GPU supply platform for people and AI agents, built for the Elysium ecosystem. It connects spare GPU capacity with AI workloads and rewards verified compute with $REST.
+
+**GPU supply network. Run a node. Serve AI jobs. Get paid for verified work.**
+
+This repository contains the REST GPU web application: its public website, node onboarding, compute interfaces, documentation, and local media assets.
+
+- Website: https://restgpu.xyz
+- X: https://x.com/restgpux
+- Token: $REST
+- Project-configured token address: `0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134`
+
+## Platform experience
+
+- GPU owners: node setup, Windows/Linux instructions, availability planning, rewards, and node status.
+- Builders: API examples, compute credits, playground, batch interfaces, and model discovery.
+- AI agents: agent toolkit, spend controls, and x402 payment-flow examples.
+- Network: market, GPU rentals, explorer, verification, status, tokenomics, roadmap, and documentation.
+
+The interface includes responsive navigation, accessible tabs and accordions, persistent availability schedules, animated GPU illustrations, and a job-lifecycle animation. REST branding and a shared light-blue Elysium palette are applied across the application.
 
 ## Development
 
+The application uses Next.js 16, React 19, and TypeScript. Use Node.js 22 LTS and npm.
+
 ```sh
-npm install
+npm ci
 npm run dev
-npm run build
-npm run typecheck
-npm test
 ```
 
-`next build` statically exports the 20 captured public routes to `out/`. The build needs no access to the original website. The existing private Sites project is declared in `.openai/hosting.json`.
+The development server listens at `http://127.0.0.1:3000`.
 
-## Fidelity work
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run check:export
+```
 
-The pages use the reference's exact public HTML component structures, utility stylesheet, spacing, typography, breakpoints, light/dark sections, inline SVGs, tables, copy, rig-control cards, token diagrams, reward panels, roadmap, FAQs, and footer. Named sections are stored in `lib/reference/pages/` and rendered by Next.js server components.
+The production build statically exports the 20 application routes to `out/`. Run `check:export` after building; it checks local resources, links, anchors, branding, palette values, and asset hashes.
 
-The actual public logo, 17 font files, 14 network output images, original setup video and poster, three original download archives, skill file, and changelog feed are stored locally. `lib/reference/assets.json` records source URLs, local paths, sizes, and SHA-256 hashes. The original source dates, token prices, claims, addresses, and download contents are reference content, not verified Elysium deployment information. Download archives were copied, never executed or rewritten.
+## Configuration
 
-The procedural exploded GPU scene and the 14-second / 420-frame Remotion film were recovered from the original public illustration modules. Their original geometry, SVG artwork, shaders, fan motion, pointer behavior, composition, and chapter timing are preserved. Only the illustration dependencies are bundled; the source website's application runtime, router, API clients, wallet flows, and telemetry are not loaded. See `lib/reference-art/README.md` for provenance.
+Copy `.env.example` to `.env.local` to configure the intended network integration:
 
-Interactive behavior is wired locally: desktop/mobile navigation, console tabs, idle-hour selection and presets, local schedule persistence, walkthrough transitions, film playback/chapter seeking, API example tabs, FAQ expansion, code copying, image viewing, operating-system selection, playground form modes, wallet address connection, form validation, and integration-pending states.
+```dotenv
+NEXT_PUBLIC_CHAIN_ID=
+NEXT_PUBLIC_RPC_URL=
+NEXT_PUBLIC_SCHEDULER_URL=
+NEXT_PUBLIC_PAYMENT_TOKEN=
+```
 
-## Integration boundary
+`lib/network.ts` defines the network configuration surface. `lib/token-metadata.ts` contains the REST name, ticker, website, social links, token image, and project-configured contract address.
 
-This is a UI fork. Reference network counters and images are a captured snapshot, not live Elysium telemetry. No polling or job submission is sent to the original IDLEX backend. Claims, payments, signatures, rewards, compute scheduling, API key management, batch execution, and rentals still require an Elysium backend and contracts. Wallet connection requests an address only after the visitor clicks; it never signs, switches networks, or transacts.
+`NEXT_PUBLIC_*` values are exposed to the browser. Never put private keys, signing secrets, or private API credentials in them.
 
-Original USDG, NVDA, tokenomics, installer commands, node software, and contractual copy are retained for design fidelity pending the user's updates. They must be reviewed before a production Elysium launch. Centralized future network configuration remains in `lib/network.ts`.
+These settings alone do not enable backend operations. Live services, contract calls, payment authorization, and settlement must be implemented and tested separately. Confirm the chain ID, payment-token contract, token decimals, and facilitator support before enabling x402 payments; the REST token address is not automatically the payment asset.
 
-## Source map
+## Current implementation
 
-- `components/faithful-site.tsx`: server-rendered page assembly from sanitized section snapshots.
-- `components/reference-interactions.tsx`: browser-local control wiring and React portals.
-- `components/reference-art.tsx`: original hero and film wrappers.
-- `lib/reference-ui.mjs`: DOM controls, tested independently of a real browser.
-- `lib/reference/`: page snapshots, route metadata, shared header/footer, and asset provenance.
-- `lib/reference-art/`: isolated original illustration dependencies.
-- `app/reference.css`: exact captured reference stylesheet with local font URLs.
-- `app/fidelity.css`: interaction-only additions and visibility fixes.
-- `public/reference-assets/`: original local media.
-- `scripts/`: optional capture/extraction tools. They are not part of the build and should not be run automatically over future custom changes.
+Browser-local interactions are implemented, including navigation, planners, setup switches, API example tabs, code copying, image viewing, and animation controls. Wallet connection can request the user's public address after an explicit click; the current application does not sign messages or submit transactions.
 
-Captures were taken on November 29, 2026. Scripts strip original application scripts, embedded frames, event-handler attributes, and JavaScript URLs before source snapshots are used.
+Network statistics, example jobs, prices, and some product content currently use stored demonstration data. They are not evidence of live REST compute execution or deployed Elysium contracts. Job submission, scheduling, claims, rewards, payment settlement, API-key management, and rentals still require their production integrations.
 
-## Validation and limits
+Some stored documentation and examples retain proposed economics, USDG/NVDA references, and launch history that require product review. The job animation uses illustrative USD prices and does not select a settlement token.
 
-Production compilation and TypeScript checks pass. Automated tests cover schedule calculations and persisted-data validation, actual original planner counter updates, console nested-transition visibility, accessible FAQ expansion, page sanitation, route coverage, and inline artwork retention.
+## Media and downloads
 
-Chrome inspection confirmed desktop page rendering, the original GPU animation, console tab switching, and initial film rendering. Computer Use stopped before completing playback/mobile checks because its safety layer could not identify the current browser URL reliably. Full pixel-diff comparison and end-to-end coverage of every control are not claimed.
+- `public/brand/rest-token.png`: REST token image and site icon.
+- `public/brand/elysium-mark.svg`: Elysium network mark.
+- `public/videos/restr-install-video.mp4`: supplied REST installation walkthrough.
+- `public/downloads/rest-node-windows.zip`: Windows client download, with `rest-node/` as its extracted root directory.
 
-The previous preview is retained in Git history. Roll back by rebuilding and deploying the previous saved source version; no database migrations are involved.
+The Windows archive was repackaged with the REST folder name; its client file contents were preserved. Packaging does not establish production compatibility with REST services. The Linux setup view currently identifies its installer as unavailable.
 
-## Coverage audit and repairs
+## Project structure
 
-A fresh comparison of all 20 original routes found and repaired missing document-shell pages (Roadmap, Docs, Whitepaper), hidden home roadmap phases, missing setup video/poster, missing compact GPU artwork and animated shader backdrops, collapsed walkthrough descriptions, missing mobile document contents navigation, a broken MCP anchor, and unsynchronized planner time ranges. The document-shell extractor now fails on empty page content rather than silently producing an empty route. Roadmap content is visible before JavaScript and only gains animation when supported.
+- `app/`: Next.js routes, metadata, base styles, and interaction styles.
+- `components/faithful-site.tsx`: server-rendered page assembly.
+- `components/reference-interactions.tsx`: browser interactions and React portals.
+- `components/reference-art.tsx`: animated GPU and job-film integration.
+- `lib/token-metadata.ts`: centralized REST identity.
+- `lib/branding.ts`: application content and branding transformations.
+- `lib/elysium-palette.mjs`: shared color mapping for styles, inline artwork, and animation assets.
+- `lib/node-setup.mjs`: synchronized Windows/Linux setup views.
+- `lib/reference-ui.mjs`: interactive DOM controllers.
+- `lib/reference/`: stored page sections, route definitions, and asset inventory.
+- `lib/reference-art/`: illustration and animation modules, with asset provenance and licensing notes.
+- `public/`: locally served media and downloads.
+- `tests/`: planner, navigation-content, setup-switch, API-tab, and page-coverage tests.
+- `scripts/`: export audits and optional content-import utilities.
 
-`lib/reference/coverage.json` records the independent original heading inventory. Regression tests compare all route headings, require nonempty pages, verify document shells and navigation, and protect roadmap visibility and media mounts. `node scripts/audit-export.mjs` checks exported links, fragment targets, video/poster sources, and local asset hashes. Native browser visual checking during this audit was limited by window-geometry and foreground-process errors.
-The same audit also restored missing reference node reputation badges, jobs/check counts, VRAM labels, sealed-epoch receipt/root details, builder scheduler cards, and the local six-hour UTC epoch clock. These remain reference snapshots; they do not represent a live Elysium deployment.
+Historical import utilities are maintenance tools, not part of the build. Review their output before running them over customized REST content.
+
+## Deployment
+
+`.openai/hosting.json` identifies the existing hosting project and declares `out/` as its static output directory. Deploy the build output with its matching source version and keep the current access policy unless intentionally changing it.
+
+The application can also be hosted by a static hosting service that supports the exported route directories and local assets. A static deployment serves the frontend; it does not provide the compute scheduler or payment backend.
+
+## Asset provenance
+
+Asset sources, sizes, and SHA-256 hashes are recorded in `lib/reference/assets.json`. Illustration provenance and upstream licensing information are documented in `lib/reference-art/README.md`. Preserve applicable license and attribution notices when changing or redistributing these assets.
