@@ -1,8 +1,9 @@
-node_modules/
+﻿node_modules/
 .next/
 out/
 *.tsbuildinfo
 .env*
-reference*
-.sites-local/
 !/.env.example
+/reference/
+/reference.html
+.sites-local/

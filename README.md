@@ -1,50 +1,54 @@
-﻿# IDLEX on Elysium
+﻿# IDLEX UI fork
 
-Next.js 16 / React 19 / TypeScript implementation of the IDLEX web experience, adapted for Elysium in the Hyperliquid ecosystem.
+Next.js 16 / React 19 / TypeScript fork of the public IDLEX interface at https://www.idlex.network/ . The implementation preserves the original design rather than adapting its product model to a new chain. Only literal Robinhood Chain branding is replaced with Elysium, as requested; further product and Elysium integration changes await guidance.
 
-## Run
+## Development
 
 ```sh
 npm install
 npm run dev
+npm run build
+npm run typecheck
+npm test
 ```
 
-Production: `npm run build`. Next.js exports all routes to `out/`. Serve that directory using any static host with directory-index support. `npm run typecheck` checks TypeScript; `npm test` covers planner behavior and persisted data validation.
+`next build` statically exports the 20 captured public routes to `out/`. The build needs no access to the original website. The existing private Sites project is declared in `.openai/hosting.json`.
 
-## Reference analysis
+## Fidelity work
 
-Reviewed https://www.idlex.network/ on November 29, 2026 using public rendered HTML and embedded CSS. The reference uses Geist and Instrument Serif, an off-white/white surface system, lime/blue/pink accents, a floating navigation bar, rounded layered console cards, and transitions between product demonstrations.
+The pages use the reference's exact public HTML component structures, utility stylesheet, spacing, typography, breakpoints, light/dark sections, inline SVGs, tables, copy, rig-control cards, token diagrams, reward panels, roadmap, FAQs, and footer. Named sections are stored in `lib/reference/pages/` and rendered by Next.js server components.
 
-The information architecture moves through GPU ownership, an interactive network console, live network activity, installation steps, hardware controls, an idle planner, job lifecycle, builder APIs, agents, GPU compatibility, token rewards, and FAQs. Supporting routes cover setup, documentation, rewards, status, and the explorer.
+The actual public logo, 17 font files, 14 network output images, three original download archives, skill file, and changelog feed are stored locally. `lib/reference/assets.json` records source URLs, local paths, sizes, and SHA-256 hashes. The original source dates, token prices, claims, addresses, and download contents are reference content, not verified Elysium deployment information. Download archives were copied, never executed or rewritten.
 
-Implemented: floating dropdown navigation and mobile menu; animated GPU illustration with rotating fans and floating status chips; four console tabs; saved 24-hour planner and presets; four-step terminal demonstration; replayable/pauseable five-stage job lifecycle; hardware-class filtering; FAQ disclosures; code/receipt copying; simulated model playground; optional injected-wallet address connection; and 16 supporting routes.
+The procedural exploded GPU scene and the 14-second / 420-frame Remotion film were recovered from the original public illustration modules. Their original geometry, SVG artwork, shaders, fan motion, pointer behavior, composition, and chapter timing are preserved. Only the illustration dependencies are bundled; the source website's application runtime, router, API clients, wallet flows, and telemetry are not loaded. See `lib/reference-art/README.md` for provenance.
 
-The implementation reproduces the reference's visual language and major interaction patterns. It is a new frontend implementation, not a source-code fork or a claim of pixel equivalence. Browser automation was unavailable during implementation, so desktop/mobile visual comparison and end-to-end interaction checks remain unverified. GPU artwork is recreated in CSS. Fonts are self-hosted copies of the reference's public Geist and Instrument Serif assets (SIL Open Font License).
+Interactive behavior is wired locally: desktop/mobile navigation, console tabs, idle-hour selection and presets, local schedule persistence, walkthrough transitions, film playback/chapter seeking, API example tabs, FAQ expansion, code copying, image viewing, operating-system selection, playground form modes, wallet address connection, form validation, and integration-pending states.
 
-## Elysium integration boundary
+## Integration boundary
 
-The user selected Elysium for Hyperliquid, not Elysium on Polkadot. Official application: https://elysium.kinetiq.xyz . Network settings live in `lib/network.ts` and `.env.example`. Chain ID, RPC URL, scheduler, and payment token are deliberately unset until confirmed for the actual deployment. Build-time public configuration requires rebuilding the static export.
+This is a UI fork. Reference network counters and images are a captured snapshot, not live Elysium telemetry. No polling or job submission is sent to the original IDLEX backend. Claims, payments, signatures, rewards, compute scheduling, API key management, batch execution, and rentals still require an Elysium backend and contracts. Wallet connection requests an address only after the visitor clicks; it never signs, switches networks, or transacts.
 
-All network counters, console activity, prices, and receipts are illustrative and labeled. No Robinhood service is called. The playground runs a local lifecycle simulation; it does not generate AI output. The setup page does not link to unverified installers. Wallet connection only requests an account address at the visitor's explicit action; it does not request signatures, switch networks, or submit transactions.
-
-A production compute network still requires:
-
-- A deployed scheduler, GPU workers, verification service, and telemetry.
-- A confirmed Elysium chain configuration, payment asset, and x402 facilitator.
-- Audited reward/settlement contracts, signed receipts, idempotency, anti-replay protection, and claims.
-- Verified node distributions, release checksums, rate limits, monitoring, and operational deployment.
-- Actual tokenomics, supply, allocations, vesting, and governance decisions.
-
-Robinhood's USDG and tokenized NVDA holder-vault promises are intentionally not presented as supported Elysium features.
+Original USDG, NVDA, tokenomics, installer commands, node software, and contractual copy are retained for design fidelity pending the user's updates. They must be reviewed before a production Elysium launch. Centralized future network configuration remains in `lib/network.ts`.
 
 ## Source map
 
-- `app/`: metadata, global CSS, landing route, and exported supporting routes.
-- `components/home.tsx`: landing-page sections and shared interactive components.
-- `components/subpage.tsx`: setup, docs, status, playground, and token/reward views.
-- `lib/pages.ts`: server-safe route metadata.
-- `lib/planner.mjs`: pure schedule logic, validated before localStorage hydration.
-- `lib/network.ts`: centralized Elysium configuration.
-- `tests/planner.test.mjs`: availability, normalization, and immutability tests.
+- `components/faithful-site.tsx`: server-rendered page assembly from sanitized section snapshots.
+- `components/reference-interactions.tsx`: browser-local control wiring and React portals.
+- `components/reference-art.tsx`: original hero and film wrappers.
+- `lib/reference-ui.mjs`: DOM controls, tested independently of a real browser.
+- `lib/reference/`: page snapshots, route metadata, shared header/footer, and asset provenance.
+- `lib/reference-art/`: isolated original illustration dependencies.
+- `app/reference.css`: exact captured reference stylesheet with local font URLs.
+- `app/fidelity.css`: interaction-only additions and visibility fixes.
+- `public/reference-assets/`: original local media.
+- `scripts/`: optional capture/extraction tools. They are not part of the build and should not be run automatically over future custom changes.
 
-The private Sites deployment is declared in `.openai/hosting.json`. Rebuild and deploy a previous source version to roll back. No persistent backend migrations are involved.
+Captures were taken on November 29, 2026. Scripts strip original application scripts, embedded frames, event-handler attributes, and JavaScript URLs before source snapshots are used.
+
+## Validation and limits
+
+Production compilation and TypeScript checks pass. Automated tests cover schedule calculations and persisted-data validation, actual original planner counter updates, console nested-transition visibility, accessible FAQ expansion, page sanitation, route coverage, and inline artwork retention.
+
+Chrome inspection confirmed desktop page rendering, the original GPU animation, console tab switching, and initial film rendering. Computer Use stopped before completing playback/mobile checks because its safety layer could not identify the current browser URL reliably. Full pixel-diff comparison and end-to-end coverage of every control are not claimed.
+
+The previous preview is retained in Git history. Roll back by rebuilding and deploying the previous saved source version; no database migrations are involved.

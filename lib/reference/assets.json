@@ -1,0 +1,229 @@
+[
+  {
+    "source": "https://www.idlex.network/logo-tile.png",
+    "local": "/reference-assets/images/logo-tile.png",
+    "bytes": 17157,
+    "sha256": "3bb35a264da802327f8193cda93f272ae29b7aa86abad6e199a9d036e18ad4c7"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x97646991bfcac78f6e6912426c36bcab8855c5da55b7aaac712fd0bffd21ec54-e167c969-dfd8-4467-b6f2-a88f0fe4049d.png",
+    "local": "/reference-assets/images/job-1.png",
+    "bytes": 421283,
+    "sha256": "dcb35ce5b94aff80d805d77f2a84ccbedf7099f808316cdcc87f1fd289866e35"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xd29c2174cdee3e2707b7d7cccfdcab2d60f0a9fb89d510ccfdac8b6a41440eee-8298131f-0ee6-4247-bd14-ac544fb7f437.png",
+    "local": "/reference-assets/images/job-2.png",
+    "bytes": 357898,
+    "sha256": "322b04ea4a1c7e02b7d72930c77536de6f0740a8249f642b4440eebbfd1821a2"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x16a7c57fe9e339d1770ac027a584245a8039754a8be2d539944f1e625159d55d-8a8f2081-2ef0-43ae-89ad-43a1c2926a83.png",
+    "local": "/reference-assets/images/job-3.png",
+    "bytes": 446439,
+    "sha256": "e13baab82ccaa65505e3e008c3fe85d26743743f569c7bf94b7c8c606e396edf"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x66637f517ed0b955d818b8031b8779015e8c36546edf4e253109fd7fefcb4161-d3b90eff-82fd-4cc6-a5b8-b0df9e0489a9.png",
+    "local": "/reference-assets/images/job-4.png",
+    "bytes": 524639,
+    "sha256": "7bc143a52d9e825517fe2ac3d5e05f64ca78c7da1003d48e3cdc28aeea1f9be1"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xf4ab9cbd08f9845117d7e19f713bd2b554306eedbfbbd68e2baac1684f4b578a-3cd5a878-9689-42e5-84d4-7100d2dabb84.png",
+    "local": "/reference-assets/images/job-5.png",
+    "bytes": 482737,
+    "sha256": "cbc664e679bc51a05498e01f4144128007a9c83276ba37ce9c9f03856950779d"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xf51106fb4b7b83de4f1f83f5bd1006a19d318d0274516d9d59a9e92ff445a9d7-3eae6c23-b036-4178-920b-dac78829502f.png",
+    "local": "/reference-assets/images/job-6.png",
+    "bytes": 567055,
+    "sha256": "576753ef0e219ac558e6187cd2217861bfbab5d424d78a5b7d3c5cf2d84287ab"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x84578907701d3554852f9649d042916b86d2cfaf10c4b5b52c1f3765e1507ec1-3328b1fb-46e8-43da-a4c9-4d5f020a5511.png",
+    "local": "/reference-assets/images/job-7.png",
+    "bytes": 417771,
+    "sha256": "78001938ba9052851e0d86a064981410be741ee4a105742af64ad72ab7602c57"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xac95c1a45b51759e4d73e62e5e1d2a49a3575041d538170714cd610ead6d852a-baff0a49-89d1-4785-98ea-cda6cdc566b9.png",
+    "local": "/reference-assets/images/job-8.png",
+    "bytes": 387528,
+    "sha256": "83a40fe847cce90b38523356545b36feb0e962e6ef64c139aaaf644a36c4e006"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xfaa2b9c2890f67a48c5d1a41a4890684b3c26ae304a83c1179a444f49e763b34-2f77d0a8-d653-4ef4-80d2-e51e6ee9cb6c.png",
+    "local": "/reference-assets/images/job-9.png",
+    "bytes": 478617,
+    "sha256": "7845d3ce5151400b5898e8af046eef5c65238e6fedc1293824105a87725b30f6"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x2803b2cd9ad2c6d27f03cb92121e4b29e6b8a3ae5cd0f415d80a734be1a704bf-1b0cbcc6-44dc-4b60-a05a-331dc90f898c.png",
+    "local": "/reference-assets/images/job-10.png",
+    "bytes": 475020,
+    "sha256": "a03f889b01b899ef4bb22cb4c105489bbdd25c465083fabe2d73242335baa7d3"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xf6fda56260b6e1e8696a8b9225de015294cc0146cebddf9304e0e96a422e7d5f-aa6f4c9a-7144-4fec-906d-9529c58b6c18.png",
+    "local": "/reference-assets/images/job-11.png",
+    "bytes": 479448,
+    "sha256": "8c939319a9766c229e6076044d0927d11d1bcc15c2ebf7206441287d5dfe3996"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x6d6ceb99d7883b424f674b827f2d8214476d3193365c8a676547407d252992db-ad3eaf5f-50c8-40d7-aaf6-527f3e1b2200.png",
+    "local": "/reference-assets/images/job-12.png",
+    "bytes": 358957,
+    "sha256": "c3bb6ebdebd6813d8f5648958523df965da2ac55dac3f10363d739f8765112d6"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xfb778772f476493546d89d59200825572d3ac5e6da9a1aeb168e9df4b07cf9e3-00788152-ceef-4b81-bed1-f5d19e576fc2.png",
+    "local": "/reference-assets/images/job-13.png",
+    "bytes": 462576,
+    "sha256": "6cde80ab9673e9972e30018d8b96c3b8c5bcf9a78bce5cd2ef7b5de3e0b07cbb"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0x37d7379714d0e5174d304ee9a7b8e5e2207ec78e21ebd2d928cf7b4057a4f47a-161b6bae-8530-47ce-92f8-e504098cfa41.glb",
+    "local": "/reference-assets/images/job-14.png",
+    "bytes": 1538968,
+    "sha256": "75497a1c2e00a67abc5d4b4800dccea62976c78590f6c4e382a3e4bfc83b1030"
+  },
+  {
+    "source": "https://gouxmla3xouuxgdh.public.blob.vercel-storage.com/network/0xbed3d5dca9279e5793076e5aa904f2ef7bb577ff8889690a8dd7b4c8eaba0640-9e3e3223-d05c-4363-950c-0e8f12d621b2.png",
+    "local": "/reference-assets/images/job-15.png",
+    "bytes": 405233,
+    "sha256": "11eac7df8ed82da93c63bad85bb30d7fe3da3ef2d89e39222d4492ce5706ffd7"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/4f6667dd39116621-s.00az9qtie3ho1.woff2",
+    "local": "/reference-assets/fonts/4f6667dd39116621-s.00az9qtie3ho1.woff2",
+    "bytes": 7252,
+    "sha256": "b7a545bbb08256bd809f11cfe66d88da3e22d169ea4407737b1ef0ec1ed3d791"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/07935285219a259d-s.3j-a226dh71aj.woff2",
+    "local": "/reference-assets/fonts/07935285219a259d-s.3j-a226dh71aj.woff2",
+    "bytes": 14900,
+    "sha256": "6129fc8571c3e0cb0a4c41f5160c974a843b055009dc4ad8858bd808e18a2d86"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/f58031ded4338640-s.2gwoz23eiro2t.woff2",
+    "local": "/reference-assets/fonts/f58031ded4338640-s.2gwoz23eiro2t.woff2",
+    "bytes": 7968,
+    "sha256": "f689f638f29fff460a2d5749edb5d5c38d7bef0389f32032d871f23fc6ebb008"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/77814b00d5ca94a4-s.0i3h3th1vs4m7.woff2",
+    "local": "/reference-assets/fonts/77814b00d5ca94a4-s.0i3h3th1vs4m7.woff2",
+    "bytes": 16540,
+    "sha256": "58a6b173d5ca1dec92166ea3c6cb1a84a4144556d10928ac14e8e6b40e4787bd"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+    "local": "/reference-assets/fonts/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+    "bytes": 29288,
+    "sha256": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/b0c6b664fd57c2c6-s.27spqqad3wyeo.woff2",
+    "local": "/reference-assets/fonts/b0c6b664fd57c2c6-s.27spqqad3wyeo.woff2",
+    "bytes": 6204,
+    "sha256": "e27f657e38d52887baa3b6b2f812bef93dfdd356f0810e40edd4ee284cc7e9f6"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/6e342921ee4dcd9d-s.3f4zuumv8svu0.woff2",
+    "local": "/reference-assets/fonts/6e342921ee4dcd9d-s.3f4zuumv8svu0.woff2",
+    "bytes": 12872,
+    "sha256": "75b3bedbebc35f347c0ae3b416aa871941555357e7b0f83767eb5987875589ed"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/2bb852295097cd96-s.34r5yzckw0h2s.woff2",
+    "local": "/reference-assets/fonts/2bb852295097cd96-s.34r5yzckw0h2s.woff2",
+    "bytes": 5892,
+    "sha256": "d67e4a94ba498635f764ddca7d1ec4271f5642f032eb24b426764480f66f8497"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/9eb5a876700c0028-s.2jyz_zw3a8jit.woff2",
+    "local": "/reference-assets/fonts/9eb5a876700c0028-s.2jyz_zw3a8jit.woff2",
+    "bytes": 7728,
+    "sha256": "16e1d48b6dd29eb240aec5db36184eb182933c082cd43de7f35af686d58087d2"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/2a04751c893bf294-s.30bdpjkrtcces.woff2",
+    "local": "/reference-assets/fonts/2a04751c893bf294-s.30bdpjkrtcces.woff2",
+    "bytes": 14712,
+    "sha256": "745994b5cd950ec201b66526375f057d540847cccfc70f4f24f5f571d26d3923"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/07a39a8a4660cc7c-s.1v5bejj26fx9h.woff2",
+    "local": "/reference-assets/fonts/07a39a8a4660cc7c-s.1v5bejj26fx9h.woff2",
+    "bytes": 23108,
+    "sha256": "5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/4f44eef8b40a8db3-s.178-y_nl5hbfa.woff2",
+    "local": "/reference-assets/fonts/4f44eef8b40a8db3-s.178-y_nl5hbfa.woff2",
+    "bytes": 4232,
+    "sha256": "bde6f9a842738499b6773d85ebd8e020b1d9367a44c4f0e9696452f1396de200"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/ca9f58a3326e9478-s.0s_ltfx_pu-sa.woff2",
+    "local": "/reference-assets/fonts/ca9f58a3326e9478-s.0s_ltfx_pu-sa.woff2",
+    "bytes": 12068,
+    "sha256": "fc18f2146077b009f799ac6db32472918f2b8e5e1607221281f58a8fdaa591e7"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/1161364fd42bb995-s.p.0aonh7vjr8u3t.woff2",
+    "local": "/reference-assets/fonts/1161364fd42bb995-s.p.0aonh7vjr8u3t.woff2",
+    "bytes": 12848,
+    "sha256": "2492847386187b8d1ee093e465f49c6e085a9f6442aba227f565f8893cefcc4d"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/f7095de3000afb68-s.3zvkfbs08rnj_.woff2",
+    "local": "/reference-assets/fonts/f7095de3000afb68-s.3zvkfbs08rnj_.woff2",
+    "bytes": 8444,
+    "sha256": "a04fc7ed18a8037149ce0bfda58076709d8e0840e136ed00abbdc196b7992443"
+  },
+  {
+    "source": "https://www.idlex.network/_next/static/immutable/media/e63b65bb308a9351-s.p.3strvg7o-g5v2.woff2",
+    "local": "/reference-assets/fonts/e63b65bb308a9351-s.p.3strvg7o-g5v2.woff2",
+    "bytes": 15684,
+    "sha256": "6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702"
+  },
+  {
+    "source": "https://www.idlex.network/downloads/idlex-node-windows.zip",
+    "local": "/downloads/idlex-node-windows.zip",
+    "bytes": 177217,
+    "sha256": "2926fb4cccc2cdef04b15bd033e00b034557146063e64f0337457639aee81253",
+    "type": "original-reference-download"
+  },
+  {
+    "source": "https://www.idlex.network/downloads/idlex-mcp.zip",
+    "local": "/downloads/idlex-mcp.zip",
+    "bytes": 30642,
+    "sha256": "a2b9a6cd5e8dd76c94cd2d74a01a4e3ccb13b06ed3fb00636de339713e977795",
+    "type": "original-reference-download"
+  },
+  {
+    "source": "https://www.idlex.network/downloads/idlex-skill.zip",
+    "local": "/downloads/idlex-skill.zip",
+    "bytes": 12190,
+    "sha256": "02124ae26845f28e57494e49999befe39b20ce105d6b912d58fc5a38311bb468",
+    "type": "original-reference-download"
+  },
+  {
+    "source": "https://www.idlex.network/skill.md",
+    "local": "/skill.md",
+    "bytes": 9158,
+    "sha256": "038ff59a71abd6054870c425045d3c28e212a2313b05539b08f5e4a5552c78fb",
+    "type": "original-reference-download"
+  },
+  {
+    "source": "https://www.idlex.network/changelog/feed.xml",
+    "local": "/changelog/feed.xml",
+    "bytes": 25287,
+    "sha256": "3cf219b3a0e98f6c1a43a691b373deeca4321c54970cf5dc0ae434a069b32055",
+    "type": "original-reference-download"
+  }
+]

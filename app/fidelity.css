@@ -1,0 +1,122 @@
+﻿/* Interaction-only styles. Layout, palette, spacing and typography come from reference.css. */
+[data-reference-section] {
+  display: contents;
+}
+
+.reference-dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 16px;
+  box-shadow: 0 25px 100px #0005;
+  background: var(--surface);
+  color: var(--ink);
+  max-width: min(900px, 90vw);
+  max-height: 90vh;
+}
+.reference-dialog::backdrop {
+  background: #07110bb3;
+  backdrop-filter: blur(6px);
+}
+.reference-dialog img {
+  max-height: 70vh;
+  max-width: 100%;
+  display: block;
+  margin: auto;
+}
+.reference-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.reference-dialog-body {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.reference-dialog button {
+  cursor: pointer;
+}
+.reference-dialog .reference-close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--subtle);
+  font-size: 20px;
+}
+.reference-action-result {
+  border-radius: 10px;
+  background: var(--subtle);
+  padding: 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--body);
+  white-space: pre-wrap;
+}
+.reference-preview-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 16px;
+  max-height: 420px;
+  object-fit: contain;
+}
+.reference-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.reference-form-actions button {
+  border-radius: 7px;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 10px 16px;
+  font-size: 13px;
+}
+.reference-mode-active {
+  background: var(--subtle-hover) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--control-shadow);
+}
+[data-reference-art="hero"] {
+  opacity: 1 !important;
+}
+[data-reference-art="film"] > div {
+  height: 100%;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .reference-dialog {
+    max-width: 94vw;
+  }
+  .reference-dialog-head {
+    font-size: 12px;
+    padding: 13px;
+  }
+  .reference-dialog-body {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 1023px) {
+  [data-reference-tabs="console"] button[aria-selected="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}

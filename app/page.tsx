@@ -1,4 +1,4 @@
-import Home from "../components/home";
+﻿import FaithfulSite from "../components/faithful-site";
 export default function Page() {
-  return <Home />;
+  return <FaithfulSite />;
 }

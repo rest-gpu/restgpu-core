@@ -1,9 +1,10 @@
 ﻿import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Subpage from "../../components/subpage";
-import { pages } from "../../lib/pages";
+import FaithfulSite, { routes } from "../../components/faithful-site";
 export function generateStaticParams() {
-  return Object.keys(pages).map((slug) => ({ slug }));
+  return routes
+    .filter((route) => route.path !== "/")
+    .map((route) => ({ slug: route.path.slice(1) }));
 }
 export async function generateMetadata({
   params,
@@ -11,7 +12,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${pages[slug]?.title || "Not found"} — IDLEX on Elysium` };
+  const route = routes.find((route) => route.path === "/" + slug);
+  return { title: route?.title, description: route?.description };
 }
 export default async function Page({
   params,
@@ -19,6 +21,6 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (!pages[slug]) notFound();
-  return <Subpage slug={slug} />;
+  if (!routes.some((route) => route.path === "/" + slug)) notFound();
+  return <FaithfulSite route={"/" + slug} />;
 }

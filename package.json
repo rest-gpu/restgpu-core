@@ -18,6 +18,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "cheerio": "^1.2.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3"
   }

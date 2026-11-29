@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
-import "./globals.css";
+﻿import type { Metadata } from "next";
+import frame from "../lib/reference/frame.json";
+import "./reference.css";
+import "./fidelity.css";
 export const metadata: Metadata = {
-  title: "IDLEX — Your idle GPU, earning. On Elysium.",
+  title: "Idlex — Your idle GPU, earning",
   description:
-    "Explore a community-powered compute network for apps and agents. An IDLEX interface adapted for Elysium on Hyperliquid.",
+    "The GPU supply network. Idle rigs in, verified compute out. Elysium edition.",
+  icons: { icon: "/reference-assets/images/logo-tile.png" },
 };
 export default function RootLayout({
   children,
@@ -11,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={frame.htmlClass}>
       <body>{children}</body>
     </html>
   );

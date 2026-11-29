@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Idlex changelog</title>
+    <link>https://www.idlex.network/changelog</link>
+    <atom:link href="https://www.idlex.network/changelog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Everything that shipped on the Idlex network, newest first. Each entry is live on idlex.network or released on GitHub.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>3D models from one picture (beta)</title>
+      <link>https://www.idlex.network/changelog#3d-models-beta</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#3d-models-beta</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>A fifth job type: drop in a picture of an object and get a textured 3D model back as a GLB, for 0.01 USDG. TripoSG (VAST-AI) makes the shape on a community GPU and the node paints it with the picture's own colours. Turn it in the Playground, open it in Blender or a game engine. Like every job it gets a receipt, and a second node re-runs checked jobs: the two models must have the same shape on a 32³ grid. The picture stays private. Node owners with an NVIDIA card of 6 GB or more add it on client 0.7 with node src/agent.ts model add triposg. https://www.idlex.network/playground</description>
+    </item>
+    <item>
+      <title>Open market v2: prices that follow demand</title>
+      <link>https://www.idlex.network/changelog#open-market-v2</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#open-market-v2</guid>
+      <pubDate>Sat, 28 Nov 2026 11:59:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Node owners can turn on auto-pricing on My Node: every minute the scheduler moves their asks with demand, from the base asks they set, 15% under them while no job waits and 15% more for each waiting job per node, always within 0.5× to 2× the listed price. A job keeps the price it was matched at. The Open market page now shows the market in numbers: verified jobs per day split into paid, free trial and team jobs, USDG paid, wait and run times per model, the fill rate and the best ask per model over 7 days. https://www.idlex.network/market</description>
+    </item>
+    <item>
+      <title>Rewards by job type</title>
+      <link>https://www.idlex.network/changelog#rewards-by-job-type</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#rewards-by-job-type</guid>
+      <pubDate>Sat, 28 Nov 2026 11:58:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>A verified job now earns from its job type's range: a heavier job type has a higher range than a short text or an embedding. Same V2 pool, same hourly cap, same claim, and each draw is capped at the pool's maximum for the hour, the per-job bound NodeRewardsV2 checks onchain. Each hour's proof lists its table and every receipt's job type, so the Verify page recomputes every draw. The live table is on the Rewards page. https://www.idlex.network/rewards</description>
+    </item>
+    <item>
+      <title>Free runs in the Playground</title>
+      <link>https://www.idlex.network/changelog#free-runs</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#free-runs</guid>
+      <pubDate>Fri, 27 Nov 2026 11:57:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Try Idlex without a wallet or an API key: three free jobs a day on the smallest model of each type (Qwen2.5 3B chat, SD 1.5 images, nomic-embed embeddings, Kokoro voice), run and spot-checked like any job. They are unpaid and listed in the Explorer as free trial runs, apart from paid jobs; prompts are not shown. https://www.idlex.network/playground</description>
+    </item>
+    <item>
+      <title>Bring your own model (beta)</title>
+      <link>https://www.idlex.network/changelog#byo-model-beta</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#byo-model-beta</guid>
+      <pubDate>Fri, 27 Nov 2026 11:56:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Register a GGUF text model from Hugging Face (one file at a pinned commit, its SHA-256 checked against Hugging Face's, up to 10 GB) and call it like any Idlex model, from the API, /v1/chat/completions, x402 or the MCP toolkit. It is priced like the Qwen2.5 model of its size class. Node owners opt in per model with node src/agent.ts model add byo-… --trust on client 0.6, and a second node checks it like every text job. https://www.idlex.network/build#byo</description>
+    </item>
+    <item>
+      <title>Every job gets a receipt card</title>
+      <link>https://www.idlex.network/changelog#job-receipt-cards</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#job-receipt-cards</guid>
+      <pubDate>Fri, 27 Nov 2026 11:55:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Share any verified job from the Explorer or straight from the Playground: its link now previews as a receipt card with the output (the image, the voice's waveform or the text), the model, the GPU that ran it, the node that checked it and what it cost. Post on X, copy the link or download the card. A builder's prompt is never on it. https://www.idlex.network/explorer</description>
+    </item>
+    <item>
+      <title>A daily card for your node</title>
+      <link>https://www.idlex.network/changelog#node-card</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-card</guid>
+      <pubDate>Fri, 27 Nov 2026 11:54:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>My Node now has Share today's card: a picture of your node's last 24 hours (jobs verified, other nodes' jobs checked, $IDLEX earned, uptime and a 7-day bar) with Post on X, Copy link and Download PNG. The link and the picture never show your wallet; the node key only if you turn it on. https://www.idlex.network/node</description>
+    </item>
+    <item>
+      <title>The Idlex skill for coding agents</title>
+      <link>https://www.idlex.network/changelog#idlex-skill</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#idlex-skill</guid>
+      <pubDate>Fri, 27 Nov 2026 11:53:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>A SKILL.md folder for Claude Code and other agents that read skills. Ask your agent to add chat, embeddings, images or speech to an app and it writes the code against the real API: which way in, every model with its limits and listed price, where Idlex differs from OpenAI, and the errors to handle. It ships a CLI with no dependencies for live models, quotes and job status, and for paid jobs under a price cap. It asks before it spends and keeps keys out of code. https://www.idlex.network/agents#skill</description>
+    </item>
+    <item>
+      <title>Voice jobs (beta)</title>
+      <link>https://www.idlex.network/changelog#voice-beta</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#voice-beta</guid>
+      <pubDate>Fri, 27 Nov 2026 11:52:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>A fourth job type: text to speech with Kokoro-82M, 8 English voices, up to 600 characters a job at 0.002 USDG per 1,000 characters. From the API, the OpenAI-compatible /v1/audio/speech, x402, the Playground and the MCP toolkit. Checked like every job: a second node re-runs it and the two recordings must match within 2 dB on a coarse spectrogram. Node owners add it with node src/agent.ts model add kokoro-82m on client 0.5. https://www.idlex.network/playground</description>
+    </item>
+    <item>
+      <title>Node client 0.4: doctor, status and a dashboard</title>
+      <link>https://www.idlex.network/changelog#node-client-0-4</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-client-0-4</guid>
+      <pubDate>Thu, 26 Nov 2026 11:51:00 GMT</pubDate>
+      <category>Release</category>
+      <description>node src/agent.ts dashboard opens a live page of every node on your PC at 127.0.0.1:7777: what each card is doing, its last jobs, the GPU's temperature, load, VRAM and power, its tier, uptime and rewards. node src/agent.ts doctor checks the driver, the AI runtimes, free disk, the network and your clock, the wallet link, the holding minimum and whether the node is online, and gives the fix for each problem. status shows each node's jobs, uptime, client and rewards in the terminal, also as JSON. --max-temp sets the temperature the node pauses at (60 to 90 °C). Works on rigs with --gpu all. https://www.idlex.network/run-a-node#install</description>
+    </item>
+    <item>
+      <title>Node client 0.3: rigs</title>
+      <link>https://www.idlex.network/changelog#node-client-0-3</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-client-0-3</guid>
+      <pubDate>Thu, 26 Nov 2026 11:50:00 GMT</pubDate>
+      <category>Release</category>
+      <description>One machine, many GPUs: start --gpu all runs one node per card, each with its own node key and AI workers that see only that card. The network still takes one GPU per wallet, so each card links to its own wallet (node src/agent.ts gpus, then link --gpu N). A card whose node stops starts again on its own while the others keep working; updates and model downloads happen once for the whole rig. https://www.idlex.network/run-a-node#install</description>
+    </item>
+    <item>
+      <title>Network status page</title>
+      <link>https://www.idlex.network/changelog#network-status</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#network-status</guid>
+      <pubDate>Thu, 26 Nov 2026 11:49:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>Is the network running? The scheduler's heartbeat for every minute of the last 24 hours, the last hourly reward round and epoch seal with their transactions, GPU nodes online and jobs in the last 24 hours, each marked running, degraded or down. Also at GET /api/network/status. https://www.idlex.network/status</description>
+    </item>
+    <item>
+      <title>Node uptime</title>
+      <link>https://www.idlex.network/changelog#node-uptime</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-uptime</guid>
+      <pubDate>Thu, 26 Nov 2026 11:48:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Every node has a public uptime: the share of minutes it was online over the last 7 days, counted by the scheduler every minute. Per day on My Node, next to every GPU for rent, and in the rentals API. https://www.idlex.network/node</description>
+    </item>
+    <item>
+      <title>Node alerts</title>
+      <link>https://www.idlex.network/changelog#node-alerts</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-alerts</guid>
+      <pubDate>Wed, 25 Nov 2026 11:47:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>A message to Discord, Slack or your own URL when a node goes offline for 10 minutes, comes back, or is paused. Set it on My Node by signing with the owner wallet. https://www.idlex.network/node</description>
+    </item>
+    <item>
+      <title>Playground</title>
+      <link>https://www.idlex.network/changelog#playground</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#playground</guid>
+      <pubDate>Wed, 25 Nov 2026 11:46:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Run one real chat, image or embedding job from the browser at the open-market price: pay per job from your wallet over x402, charged only once the job is verified, or from a Compute Pass with an API key. https://www.idlex.network/playground</description>
+    </item>
+    <item>
+      <title>Node client v0.4.0 on GitHub</title>
+      <link>https://www.idlex.network/changelog#node-client-v0-4-0</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-client-v0-4-0</guid>
+      <pubDate>Mon, 23 Nov 2026 11:45:00 GMT</pubDate>
+      <category>Release</category>
+      <description>Embedding jobs, the model add qwen2.5-7b command, NVDA payout checks in verify-proofs.ts (with --deep to rebuild every holding from $IDLEX transfers), and extend-rental and --api-key in the builder CLI. https://github.com/idlexnetwork/idlex/releases/tag/v0.4.0</description>
+    </item>
+    <item>
+      <title>Changelog and RSS feed</title>
+      <link>https://www.idlex.network/changelog#changelog</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#changelog</guid>
+      <pubDate>Mon, 23 Nov 2026 11:44:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>This page, and an RSS feed of every entry, so anyone can follow what ships without watching X.</description>
+    </item>
+    <item>
+      <title>Extend a GPU booking</title>
+      <link>https://www.idlex.network/changelog#extend-booking</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#extend-booking</guid>
+      <pubDate>Sun, 22 Nov 2026 11:43:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Add hours to a running booking from the Rent page or the builder CLI, at the booking's own hourly rate, up to 24 hours ahead. It is refused if the owner changed the rate or took the GPU off rent. https://www.idlex.network/rent</description>
+    </item>
+    <item>
+      <title>Holder minimum for NVDA, set by a signed rule</title>
+      <link>https://www.idlex.network/changelog#holder-minimum</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#holder-minimum</guid>
+      <pubDate>Sun, 22 Nov 2026 11:42:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>From epoch 18, wallets that hold at least 2,000,000 $IDLEX for a whole epoch share the Holder Vault's NVDA. Running a node still needs the node minimum. Each of the 10 whitelisted team devices counts as 291 times the holder minimum. The rule is signed, applies from the next epoch, and every payout's split and weights are public. https://www.idlex.network/rewards</description>
+    </item>
+    <item>
+      <title>Job webhooks for the builder API</title>
+      <link>https://www.idlex.network/changelog#job-webhooks</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#job-webhooks</guid>
+      <pubDate>Sun, 22 Nov 2026 11:41:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Set one HTTPS URL per builder wallet and Idlex posts each finished job to it, signed with HMAC-SHA256. Failed deliveries are retried with backoff, up to 6 attempts. https://www.idlex.network/build</description>
+    </item>
+    <item>
+      <title>Set rent and asks from My Node</title>
+      <link>https://www.idlex.network/changelog#my-node-settings</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#my-node-settings</guid>
+      <pubDate>Sun, 22 Nov 2026 11:40:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Node owners change their hourly rent and market asks on their node's page, signed with the owner wallet, without restarting the node. https://www.idlex.network/node</description>
+    </item>
+    <item>
+      <title>Book a GPU from the Rent page</title>
+      <link>https://www.idlex.network/changelog#book-from-browser</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#book-from-browser</guid>
+      <pubDate>Sun, 22 Nov 2026 11:39:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Pick a GPU, choose 1 to 24 hours and sign a plain-text message with a browser wallet. No transaction and no gas: the booking is held from your Compute Pass credits. https://www.idlex.network/rent</description>
+    </item>
+    <item>
+      <title>Public builder API</title>
+      <link>https://www.idlex.network/changelog#builder-api</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#builder-api</guid>
+      <pubDate>Sat, 21 Nov 2026 11:38:00 GMT</pubDate>
+      <category>Launch</category>
+      <description>Self-serve API keys and USDG top-ups for the Compute Pass on the Build page. Send image, text and embedding jobs with a key instead of a signature. https://www.idlex.network/build</description>
+    </item>
+    <item>
+      <title>Holder payout checks</title>
+      <link>https://www.idlex.network/changelog#holder-payout-checks</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#holder-payout-checks</guid>
+      <pubDate>Sat, 21 Nov 2026 11:37:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>Every NVDA payout to holders now publishes its split, and the Verify page recomputes it: the wallets paid, the amounts and the team devices' share. https://www.idlex.network/verify</description>
+    </item>
+    <item>
+      <title>Qwen2.5 7B for bigger cards</title>
+      <link>https://www.idlex.network/changelog#qwen-7b</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#qwen-7b</guid>
+      <pubDate>Sat, 21 Nov 2026 11:36:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Nodes with enough VRAM offer a 7B text model next to 3B. A 7B job is listed at 2x the 3B price. https://www.idlex.network/run-a-node</description>
+    </item>
+    <item>
+      <title>My Node pages</title>
+      <link>https://www.idlex.network/changelog#my-node</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#my-node</guid>
+      <pubDate>Sat, 21 Nov 2026 11:35:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>One page per node: status, reputation tier progress, verified work, hourly rewards, asks and rental. https://www.idlex.network/node</description>
+    </item>
+    <item>
+      <title>Embeddings, a third job type</title>
+      <link>https://www.idlex.network/changelog#embeddings</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#embeddings</guid>
+      <pubDate>Fri, 20 Nov 2026 11:34:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>nomic-embed v1.5 vectors for search, RAG and agent memory, checked across nodes by cosine similarity. https://www.idlex.network/build</description>
+    </item>
+    <item>
+      <title>GPU rental (beta)</title>
+      <link>https://www.idlex.network/changelog#gpu-rental</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#gpu-rental</guid>
+      <pubDate>Fri, 20 Nov 2026 11:33:00 GMT</pubDate>
+      <category>Launch</category>
+      <description>Book one node for 1 to 24 hours. Only your jobs run on it, and you pay its hourly rate for the time it is online. https://www.idlex.network/rent</description>
+    </item>
+    <item>
+      <title>Verify it yourself</title>
+      <link>https://www.idlex.network/changelog#verify</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#verify</guid>
+      <pubDate>Fri, 20 Nov 2026 11:32:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>The Verify page and verify-proofs.ts recompute epoch seals and hourly node rewards from published receipts and check them against the contracts on Robinhood Chain. https://www.idlex.network/verify</description>
+    </item>
+    <item>
+      <title>Reputation tiers (beta)</title>
+      <link>https://www.idlex.network/changelog#reputation-tiers</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#reputation-tiers</guid>
+      <pubDate>Thu, 19 Nov 2026 11:31:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>New, Steady and Trusted, from each node's public record. Bigger jobs go to steadier nodes first; the reward per job is the same at every tier. https://www.idlex.network/run-a-node</description>
+    </item>
+    <item>
+      <title>Public team device weight</title>
+      <link>https://www.idlex.network/changelog#team-device-weight</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#team-device-weight</guid>
+      <pubDate>Thu, 19 Nov 2026 11:30:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>The weight of the whitelisted team devices in the Holder Vault's NVDA split is set by a signed rule and shown publicly, with every change in its history. https://www.idlex.network/rewards</description>
+    </item>
+    <item>
+      <title>Agent toolkit (beta)</title>
+      <link>https://www.idlex.network/changelog#agent-toolkit</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#agent-toolkit</guid>
+      <pubDate>Thu, 19 Nov 2026 11:29:00 GMT</pubDate>
+      <category>Launch</category>
+      <description>An MCP server that lets agents quote, pay over x402 and run jobs, with spend caps. https://www.idlex.network/agents</description>
+    </item>
+    <item>
+      <title>Claim node rewards</title>
+      <link>https://www.idlex.network/changelog#claim-rewards</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#claim-rewards</guid>
+      <pubDate>Thu, 19 Nov 2026 11:28:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Connect the owner wallet, see hourly reward credits and claim them to any address. https://www.idlex.network/claim</description>
+    </item>
+    <item>
+      <title>Open market (beta)</title>
+      <link>https://www.idlex.network/changelog#open-market</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#open-market</guid>
+      <pubDate>Thu, 19 Nov 2026 11:27:00 GMT</pubDate>
+      <category>Launch</category>
+      <description>Nodes set their own price as a multiple of the listed price, and builders pick the cheapest or the fastest offer. https://www.idlex.network/market</description>
+    </item>
+    <item>
+      <title>Node client for Linux</title>
+      <link>https://www.idlex.network/changelog#linux-node</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#linux-node</guid>
+      <pubDate>Wed, 18 Nov 2026 11:26:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>An installer for Linux x64 with NVIDIA, next to Windows. Text output on the same GPU is byte-identical across the two. https://www.idlex.network/run-a-node</description>
+    </item>
+    <item>
+      <title>Node client open source</title>
+      <link>https://www.idlex.network/changelog#node-open-source</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#node-open-source</guid>
+      <pubDate>Wed, 18 Nov 2026 11:25:00 GMT</pubDate>
+      <category>Release</category>
+      <description>The node agent, AI runners, output checks and installers are public on GitHub under the MIT license. https://github.com/idlexnetwork/idlex</description>
+    </item>
+    <item>
+      <title>x402 pay-per-job for agents</title>
+      <link>https://www.idlex.network/changelog#x402</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#x402</guid>
+      <pubDate>Wed, 18 Nov 2026 11:24:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Agents pay for a single job in USDG over x402, with no account and no top-up. https://www.idlex.network/agents</description>
+    </item>
+    <item>
+      <title>Hourly node rewards</title>
+      <link>https://www.idlex.network/changelog#hourly-rewards</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#hourly-rewards</guid>
+      <pubDate>Wed, 18 Nov 2026 11:23:00 GMT</pubDate>
+      <category>Feature</category>
+      <description>Node rewards are credited every hour next to the 6-hour epochs, with each hour's rules set onchain before it starts. https://www.idlex.network/claim</description>
+    </item>
+    <item>
+      <title>Team test jobs, disclosed</title>
+      <link>https://www.idlex.network/changelog#house-jobs</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#house-jobs</guid>
+      <pubDate>Tue, 17 Nov 2026 11:22:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>While demand grows, the team sends jobs to keep nodes busy. They carry no USDG payment by default and go through the same checks and rewards as any job.</description>
+    </item>
+    <item>
+      <title>Contracts source-verified</title>
+      <link>https://www.idlex.network/changelog#contracts-verified</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#contracts-verified</guid>
+      <pubDate>Tue, 17 Nov 2026 11:21:00 GMT</pubDate>
+      <category>Transparency</category>
+      <description>The Idlex contracts on Robinhood Chain are source-verified on Sourcify and Blockscout.</description>
+    </item>
+    <item>
+      <title>Network live</title>
+      <link>https://www.idlex.network/changelog#network-live</link>
+      <guid isPermaLink="true">https://www.idlex.network/changelog#network-live</guid>
+      <pubDate>Tue, 17 Nov 2026 11:20:00 GMT</pubDate>
+      <category>Launch</category>
+      <description>No waitlist: download the node client, link it to your wallet with one signature in the browser, and start taking jobs. https://www.idlex.network/run-a-node</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/run-a-node",
+    "file": "run-a-node",
+    "title": "Run a node — Idlex",
+    "description": "Run an Idlex node: an RTX 30 series or newer, $100 of $IDLEX held, and your GPU earns $IDLEX every hour, plus NVDA for holding."
+  },
+  {
+    "path": "/agents",
+    "file": "agents",
+    "title": "Agents — Idlex",
+    "description": "AI agents that buy and run GPU compute on Idlex, inside a spend cap you set, and a skill that teaches coding agents to build on Idlex."
+  },
+  {
+    "path": "/",
+    "file": "home",
+    "title": "Idlex — Your idle GPU, earning",
+    "description": "Idlex is a GPU supply network. Your idle GPU runs AI jobs and earns $IDLEX for verified work."
+  },
+  {
+    "path": "/idle-planner",
+    "file": "idle-planner",
+    "title": "Idle planner — Idlex",
+    "description": "Count the hours your GPU sits idle and see what it could do for the Idlex network."
+  },
+  {
+    "path": "/rewards",
+    "file": "rewards",
+    "title": "Rewards — Idlex",
+    "description": "How Idlex pays: $IDLEX every hour for nodes, at the range set onchain for each job, and tokenized NVDA from the Holder Vault, which every job payment fills, for $IDLEX holders."
+  },
+  {
+    "path": "/how-it-works",
+    "file": "how-it-works",
+    "title": "How it works — Idlex",
+    "description": "From idle GPU to verified, paid job: how Idlex matches, checks and settles AI work."
+  },
+  {
+    "path": "/claim",
+    "file": "claim",
+    "title": "Claim node rewards — Idlex",
+    "description": "Claim the $IDLEX your node has earned. Rewards are credited every hour to the wallet that owns your node; connect it and claim to any address, any time."
+  },
+  {
+    "path": "/status",
+    "file": "status",
+    "title": "Network status — Idlex",
+    "description": "Is the Idlex network running? The scheduler's minute-by-minute heartbeat, hourly reward rounds, epoch seals, GPU nodes and jobs, live."
+  },
+  {
+    "path": "/verify",
+    "file": "verify",
+    "title": "Verify — Idlex",
+    "description": "Recompute Idlex's epoch seals, hourly node rewards and Holder Vault payouts from published data, and check them against the contracts on Robinhood Chain."
+  },
+  {
+    "path": "/changelog",
+    "file": "changelog",
+    "title": "Changelog — Idlex",
+    "description": "Everything that shipped on the Idlex network, newest first. Each entry is live on idlex.network or released on GitHub."
+  },
+  {
+    "path": "/tokenomics",
+    "file": "tokenomics",
+    "title": "Tokenomics — Idlex",
+    "description": "$IDLEX supply: 1,000,000,000 fixed, 100% fair launch on Pons, no team allocation."
+  },
+  {
+    "path": "/whitepaper",
+    "file": "whitepaper",
+    "title": "Whitepaper — Idlex",
+    "description": "A GPU supply network on Robinhood Chain: idle consumer GPUs run AI jobs, every result is checked, and every payment and reward settles onchain in 6-hour epochs."
+  },
+  {
+    "path": "/roadmap",
+    "file": "roadmap",
+    "title": "Roadmap — Idlex",
+    "description": "Where Idlex stands and where it is headed: launched on Robinhood Chain, real jobs since epoch 0, now builders and agents, then an open market for compute."
+  },
+  {
+    "path": "/playground",
+    "file": "playground",
+    "title": "Playground — Idlex",
+    "description": "Run a real chat, image, embedding or voice job on a community GPU from your browser. Three free runs a day without a wallet; then pay per job from your wallet in USDG, or with an API key, only once the result is verified."
+  },
+  {
+    "path": "/build",
+    "file": "build",
+    "title": "Builder API — Idlex",
+    "description": "Top up a Compute Pass in USDG or $IDLEX, create API keys and set a job webhook for Idlex: image, text, embedding and voice jobs on community GPUs, charged only once verified."
+  },
+  {
+    "path": "/docs",
+    "file": "docs",
+    "title": "Docs — Idlex",
+    "description": "How Idlex works: running a node, the 100 USD stake, epochs, node rewards, the Holder Vault, the Compute Pass and the contracts."
+  },
+  {
+    "path": "/node",
+    "file": "node",
+    "title": "My Node — Idlex",
+    "description": "Everything your Idlex node does on one page: status, reputation tier, verified work, hourly rewards, asks and rental."
+  },
+  {
+    "path": "/market",
+    "file": "market",
+    "title": "Open market — Idlex",
+    "description": "Nodes set their own price per model; builders and agents pick the cheapest or the fastest offer. Live asks and quotes."
+  },
+  {
+    "path": "/explorer",
+    "file": "explorer",
+    "title": "Explorer — Idlex",
+    "description": "Every Idlex job, the nodes that ran and checked it, its receipt and epoch seal, and each epoch's NVDA payout to holders and team devices."
+  },
+  {
+    "path": "/rent",
+    "file": "rent",
+    "title": "Rent a GPU — Idlex",
+    "description": "Book a community GPU for 1 to 24 hours and run your image and text jobs on it. Pay by the hour for the time it is online."
+  }
+]
